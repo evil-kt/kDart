@@ -1,0 +1,7 @@
+{
+  "name": "signals",
+  "flutter": true,
+  "kotlin": ["Signals.kt"],
+  "libraries": ["kflutter.dart", "meters.dart"],
+  "entry": "main.dart"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "page_consumer",
+  "backend": "kernel",
+  "kotlin": ["Main.kt"],
+  "libraries": [],
+  "kernelLibraries": {
+    "pages": {
+      "path": "../../build/kernel/page_turns/vm/module.dill",
+      "uri": "package:page_turns/kotlin.g.dart",
+      "show": ["pageLabel", "advance"]
+    }
+  }
+}

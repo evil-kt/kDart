@@ -1,0 +1,13 @@
+<idea-plugin>
+    <id>dev.evilkt.kdart.probe</id>
+    <name>kDart acceptance probe</name>
+    <version>1</version>
+    <vendor>evil-kt</vendor>
+    <depends>com.intellij.modules.platform</depends>
+    <depends>dev.evilkt.kmr</depends>
+    <depends>dev.evilkt.kdart</depends>
+    <depends>org.jetbrains.kotlin</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <appStarter id="kdartProbe" implementation="dev.evilkt.kdart.intellij.Probe"/>
+    </extensions>
+</idea-plugin>

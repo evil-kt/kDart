@@ -1,0 +1,7 @@
+{
+  "name": "dynamic",
+  "flutter": true,
+  "kotlin": ["Dynamic.kt"],
+  "libraries": ["kflutter.dart", "trace.dart"],
+  "entry": "main.dart"
+}

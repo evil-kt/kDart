@@ -1,0 +1,1685 @@
+{
+  "complete": true,
+  "application": "FlLegado",
+  "system": "Darwin",
+  "architecture": "arm64",
+  "offline": true,
+  "verifySdk": false,
+  "rounds": 3,
+  "units": "seconds",
+  "medians": {
+    "full-body": {
+      "n": 3,
+      "median": 29.335572,
+      "min": 28.604891,
+      "max": 30.885676
+    },
+    "full-edited-tests": {
+      "n": 1,
+      "median": 49.97654,
+      "min": 49.97654,
+      "max": 49.97654
+    },
+    "full-original": {
+      "n": 3,
+      "median": 30.160536,
+      "min": 29.182696,
+      "max": 30.500373
+    },
+    "full-signature": {
+      "n": 3,
+      "median": 31.808811,
+      "min": 29.364063,
+      "max": 37.375507
+    },
+    "full-tests": {
+      "n": 1,
+      "median": 50.616314,
+      "min": 50.616314,
+      "max": 50.616314
+    },
+    "full-web-body": {
+      "n": 1,
+      "median": 55.67572,
+      "min": 55.67572,
+      "max": 55.67572
+    },
+    "full-web-original": {
+      "n": 1,
+      "median": 58.804703,
+      "min": 58.804703,
+      "max": 58.804703
+    },
+    "incremental-body": {
+      "n": 3,
+      "median": 8.475679,
+      "min": 8.339584,
+      "max": 9.330966
+    },
+    "incremental-edited-tests": {
+      "n": 1,
+      "median": 31.837103,
+      "min": 31.837103,
+      "max": 31.837103
+    },
+    "incremental-no-change": {
+      "n": 3,
+      "median": 1.399188,
+      "min": 1.326922,
+      "max": 1.484341
+    },
+    "incremental-original": {
+      "n": 3,
+      "median": 30.36777,
+      "min": 29.15191,
+      "max": 34.041919
+    },
+    "incremental-signature": {
+      "n": 3,
+      "median": 9.700527,
+      "min": 9.030586,
+      "max": 9.841017
+    },
+    "incremental-tests": {
+      "n": 1,
+      "median": 18.535951,
+      "min": 18.535951,
+      "max": 18.535951
+    },
+    "incremental-web-body": {
+      "n": 1,
+      "median": 33.465891,
+      "min": 33.465891,
+      "max": 33.465891
+    },
+    "incremental-web-no-change": {
+      "n": 1,
+      "median": 2.083929,
+      "min": 2.083929,
+      "max": 2.083929
+    },
+    "incremental-web-original": {
+      "n": 1,
+      "median": 59.388594,
+      "min": 59.388594,
+      "max": 59.388594
+    },
+    "session-body": {
+      "n": 3,
+      "median": 2.945715,
+      "min": 2.909938,
+      "max": 3.103741
+    },
+    "session-no-change": {
+      "n": 3,
+      "median": 0.403767,
+      "min": 0.402559,
+      "max": 0.422943
+    },
+    "session-signature": {
+      "n": 3,
+      "median": 2.893851,
+      "min": 2.700525,
+      "max": 3.215793
+    },
+    "session-start": {
+      "n": 1,
+      "median": 35.466854,
+      "min": 35.466854,
+      "max": 35.466854
+    },
+    "session-undo": {
+      "n": 3,
+      "median": 2.99023,
+      "min": 2.731517,
+      "max": 3.059788
+    },
+    "session-warmup": {
+      "n": 2,
+      "median": 3.958613,
+      "min": 3.769998,
+      "max": 4.147227
+    }
+  },
+  "samples": [
+    {
+      "case": "full-original",
+      "wall": 30.160536,
+      "analyzerHit": false,
+      "emittedBodies": 812,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "check",
+      "phases": {
+        "bindings": 11.047328,
+        "dartCaller": 2.3e-05,
+        "emit": 2.508684,
+        "execution": 1.4e-05,
+        "frontend": 7.918073,
+        "host": 5.792542,
+        "prepare": 0.685692,
+        "publish": 0.000158,
+        "serialize": 0.794991,
+        "verify": 0.605377
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 29.352881,
+      "status": "full",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "incremental-original",
+      "wall": 30.36777,
+      "affected": "all",
+      "analyzerHit": false,
+      "changed": "all",
+      "emittedBodies": 812,
+      "frontendReason": "initial",
+      "hostHit": false,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": false,
+      "phases": {
+        "bindings": 11.198317,
+        "dartCaller": 7e-06,
+        "emit": 2.063248,
+        "execution": 1.4e-05,
+        "frontend": 8.394929,
+        "host": 5.654792,
+        "prepare": 0.692253,
+        "publish": 0.101359,
+        "serialize": 0.213094,
+        "validate": 0.475086,
+        "verify": 0.673761
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 29.466861,
+      "signatureChanges": 1055,
+      "status": "cold",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "incremental-no-change",
+      "wall": 1.484341,
+      "affected": [],
+      "analyzerHit": true,
+      "changed": [],
+      "checked": [],
+      "emittedBodies": 0,
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "prepare": 0.117581,
+        "publish": 0.001113,
+        "validate": 0.525706
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 812,
+      "seconds": 0.6444,
+      "signatureChanges": 0,
+      "status": "up-to-date",
+      "target": "flutter",
+      "checkedCount": 0
+    },
+    {
+      "case": "full-body",
+      "wall": 30.885676,
+      "analyzerHit": false,
+      "emittedBodies": 812,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "check",
+      "phases": {
+        "bindings": 11.368717,
+        "dartCaller": 1.2e-05,
+        "emit": 2.281795,
+        "execution": 1.6e-05,
+        "frontend": 8.669023,
+        "host": 5.765086,
+        "prepare": 0.582925,
+        "publish": 0.000254,
+        "serialize": 0.840896,
+        "verify": 0.626485
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 30.135208,
+      "status": "full",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "incremental-body",
+      "wall": 9.330966,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "bindings": 0.004641,
+        "dartCaller": 8e-06,
+        "emit": 1.085225,
+        "execution": 1.5e-05,
+        "frontend": 5.549293,
+        "host": 0.070706,
+        "prepare": 0.115048,
+        "publish": 0.0821,
+        "serialize": 0.230195,
+        "validate": 0.548437,
+        "verify": 0.684496
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "seconds": 8.370163,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "full-signature",
+      "wall": 37.375507,
+      "analyzerHit": false,
+      "emittedBodies": 812,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "check",
+      "phases": {
+        "bindings": 13.411883,
+        "dartCaller": 1.3e-05,
+        "emit": 2.344107,
+        "execution": 1.4e-05,
+        "frontend": 12.520315,
+        "host": 6.085159,
+        "prepare": 0.71243,
+        "publish": 0.000257,
+        "serialize": 0.820526,
+        "verify": 0.635775
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 36.530479,
+      "status": "full",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "incremental-signature",
+      "wall": 9.841017,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "bindings": 0.003992,
+        "dartCaller": 7e-06,
+        "emit": 0.989279,
+        "execution": 1.3e-05,
+        "frontend": 6.18149,
+        "host": 0.071034,
+        "prepare": 0.103529,
+        "publish": 0.096253,
+        "serialize": 0.262228,
+        "validate": 0.576998,
+        "verify": 0.598347
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "seconds": 8.883169,
+      "signatureChanges": 1,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 2
+    },
+    {
+      "case": "incremental-original",
+      "wall": 34.041919,
+      "affected": "all",
+      "analyzerHit": false,
+      "changed": "all",
+      "emittedBodies": 812,
+      "frontendReason": "initial",
+      "hostHit": false,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": false,
+      "phases": {
+        "bindings": 11.856122,
+        "dartCaller": 8e-06,
+        "emit": 2.050354,
+        "execution": 1.4e-05,
+        "frontend": 10.491432,
+        "host": 6.481841,
+        "prepare": 0.740805,
+        "publish": 0.096298,
+        "serialize": 0.243408,
+        "validate": 0.481158,
+        "verify": 0.638804
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 33.080243,
+      "signatureChanges": 1055,
+      "status": "cold",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "full-original",
+      "wall": 30.500373,
+      "analyzerHit": false,
+      "emittedBodies": 812,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "check",
+      "phases": {
+        "bindings": 11.336033,
+        "dartCaller": 1.3e-05,
+        "emit": 2.369283,
+        "execution": 1.2e-05,
+        "frontend": 7.988663,
+        "host": 6.00994,
+        "prepare": 0.651002,
+        "publish": 0.000226,
+        "serialize": 0.721738,
+        "verify": 0.58202
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 29.658929,
+      "status": "full",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "incremental-no-change",
+      "wall": 1.399188,
+      "affected": [],
+      "analyzerHit": true,
+      "changed": [],
+      "checked": [],
+      "emittedBodies": 0,
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "prepare": 0.082034,
+        "publish": 0.00089,
+        "validate": 0.475045
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 812,
+      "seconds": 0.557968,
+      "signatureChanges": 0,
+      "status": "up-to-date",
+      "target": "flutter",
+      "checkedCount": 0
+    },
+    {
+      "case": "incremental-body",
+      "wall": 8.475679,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "bindings": 0.003948,
+        "dartCaller": 7e-06,
+        "emit": 1.009337,
+        "execution": 1.4e-05,
+        "frontend": 5.265132,
+        "host": 0.072073,
+        "prepare": 0.068077,
+        "publish": 0.081434,
+        "serialize": 0.247842,
+        "validate": 0.330428,
+        "verify": 0.618246
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "seconds": 7.696537,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "full-body",
+      "wall": 29.335572,
+      "analyzerHit": false,
+      "emittedBodies": 812,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "check",
+      "phases": {
+        "bindings": 10.867416,
+        "dartCaller": 1.4e-05,
+        "emit": 2.401588,
+        "execution": 2e-05,
+        "frontend": 7.665878,
+        "host": 5.707513,
+        "prepare": 0.516534,
+        "publish": 0.000265,
+        "serialize": 0.772053,
+        "verify": 0.650483
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 28.581764,
+      "status": "full",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "incremental-signature",
+      "wall": 9.700527,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "bindings": 0.004649,
+        "dartCaller": 7e-06,
+        "emit": 1.029809,
+        "execution": 1.4e-05,
+        "frontend": 6.160088,
+        "host": 0.070109,
+        "prepare": 0.085292,
+        "publish": 0.075391,
+        "serialize": 0.217666,
+        "validate": 0.445389,
+        "verify": 0.729537
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "seconds": 8.81795,
+      "signatureChanges": 1,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 2
+    },
+    {
+      "case": "full-signature",
+      "wall": 31.808811,
+      "analyzerHit": false,
+      "emittedBodies": 812,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "check",
+      "phases": {
+        "bindings": 11.30272,
+        "dartCaller": 1.3e-05,
+        "emit": 2.373302,
+        "execution": 1.2e-05,
+        "frontend": 9.459047,
+        "host": 5.837336,
+        "prepare": 0.738136,
+        "publish": 0.000223,
+        "serialize": 0.694175,
+        "verify": 0.606938
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 31.011904,
+      "status": "full",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "full-original",
+      "wall": 29.182696,
+      "analyzerHit": false,
+      "emittedBodies": 812,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "check",
+      "phases": {
+        "bindings": 10.661126,
+        "dartCaller": 1.2e-05,
+        "emit": 2.415458,
+        "execution": 1.3e-05,
+        "frontend": 7.501408,
+        "host": 5.766013,
+        "prepare": 0.5267,
+        "publish": 0.000255,
+        "serialize": 0.81318,
+        "verify": 0.644611
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 28.328777,
+      "status": "full",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "incremental-original",
+      "wall": 29.15191,
+      "affected": "all",
+      "analyzerHit": false,
+      "changed": "all",
+      "emittedBodies": 812,
+      "frontendReason": "initial",
+      "hostHit": false,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": false,
+      "phases": {
+        "bindings": 10.2901,
+        "dartCaller": 7e-06,
+        "emit": 2.206719,
+        "execution": 1.3e-05,
+        "frontend": 7.691976,
+        "host": 5.719025,
+        "prepare": 0.701924,
+        "publish": 0.107388,
+        "serialize": 0.228659,
+        "validate": 0.46571,
+        "verify": 0.757999
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 28.169521,
+      "signatureChanges": 1055,
+      "status": "cold",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "incremental-no-change",
+      "wall": 1.326922,
+      "affected": [],
+      "analyzerHit": true,
+      "changed": [],
+      "checked": [],
+      "emittedBodies": 0,
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "prepare": 0.083578,
+        "publish": 0.000986,
+        "validate": 0.471433
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 812,
+      "seconds": 0.555997,
+      "signatureChanges": 0,
+      "status": "up-to-date",
+      "target": "flutter",
+      "checkedCount": 0
+    },
+    {
+      "case": "full-body",
+      "wall": 28.604891,
+      "analyzerHit": false,
+      "emittedBodies": 812,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "check",
+      "phases": {
+        "bindings": 10.601749,
+        "dartCaller": 1.5e-05,
+        "emit": 2.250357,
+        "execution": 1.4e-05,
+        "frontend": 7.45454,
+        "host": 5.613798,
+        "prepare": 0.598559,
+        "publish": 0.000229,
+        "serialize": 0.679924,
+        "verify": 0.598437
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 27.797621,
+      "status": "full",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "incremental-body",
+      "wall": 8.339584,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "bindings": 0.004274,
+        "dartCaller": 7e-06,
+        "emit": 0.971538,
+        "execution": 1.3e-05,
+        "frontend": 5.184632,
+        "host": 0.070437,
+        "prepare": 0.066947,
+        "publish": 0.094599,
+        "serialize": 0.252023,
+        "validate": 0.319314,
+        "verify": 0.600812
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "seconds": 7.564596,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "full-signature",
+      "wall": 29.364063,
+      "analyzerHit": false,
+      "emittedBodies": 812,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "check",
+      "phases": {
+        "bindings": 10.369848,
+        "dartCaller": 1.3e-05,
+        "emit": 2.309231,
+        "execution": 1.4e-05,
+        "frontend": 8.200925,
+        "host": 5.697914,
+        "prepare": 0.667058,
+        "publish": 0.000254,
+        "serialize": 0.768367,
+        "verify": 0.60569
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 28.619316,
+      "status": "full",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "incremental-signature",
+      "wall": 9.030586,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "bindings": 0.003537,
+        "dartCaller": 8e-06,
+        "emit": 1.084749,
+        "execution": 1.6e-05,
+        "frontend": 5.71562,
+        "host": 0.06987,
+        "prepare": 0.0693,
+        "publish": 0.077356,
+        "serialize": 0.246057,
+        "validate": 0.326059,
+        "verify": 0.674588
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "seconds": 8.267159,
+      "signatureChanges": 1,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 2
+    },
+    {
+      "case": "session-start",
+      "wall": 35.466854,
+      "affected": "all",
+      "analyzerHit": false,
+      "changed": "all",
+      "emittedBodies": 812,
+      "frontendReason": "initial",
+      "hostHit": false,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": false,
+      "phases": {
+        "bindings": 11.104061,
+        "dartCaller": 7e-06,
+        "emit": 2.290674,
+        "execution": 1.2e-05,
+        "frontend": 11.425737,
+        "host": 7.891901,
+        "prepare": 0.624648,
+        "publish": 0.116678,
+        "serialize": 0.247779,
+        "validate": 0.275788,
+        "verify": 0.693213
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 34.670499,
+      "signatureChanges": 1055,
+      "status": "cold",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "session-warmup",
+      "wall": 4.147227,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "bindings": 0.003417,
+        "dartCaller": 7e-06,
+        "emit": 0.564078,
+        "execution": 1.2e-05,
+        "frontend": 1.689905,
+        "host": 0.068361,
+        "prepare": 0.0979,
+        "publish": 0.091396,
+        "serialize": 0.161095,
+        "validate": 0.833998,
+        "verify": 0.604211
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "seconds": 4.114379,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "session-warmup",
+      "wall": 3.769998,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "bindings": 0.018393,
+        "dartCaller": 7e-06,
+        "emit": 0.578089,
+        "execution": 1.2e-05,
+        "frontend": 1.465624,
+        "host": 0.214028,
+        "prepare": 0.082527,
+        "publish": 0.184914,
+        "serialize": 0.218899,
+        "validate": 0.324925,
+        "verify": 0.633931
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "seconds": 3.72135,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "session-no-change",
+      "wall": 0.403767,
+      "affected": [],
+      "analyzerHit": true,
+      "changed": [],
+      "checked": [],
+      "emittedBodies": 0,
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "prepare": 0.066158,
+        "publish": 0.000975,
+        "validate": 0.331754
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 812,
+      "seconds": 0.398886,
+      "signatureChanges": 0,
+      "status": "up-to-date",
+      "target": "flutter",
+      "checkedCount": 0
+    },
+    {
+      "case": "session-body",
+      "wall": 3.103741,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "bindings": 0.004474,
+        "dartCaller": 8e-06,
+        "emit": 0.429961,
+        "execution": 1.3e-05,
+        "frontend": 1.183706,
+        "host": 0.073538,
+        "prepare": 0.066417,
+        "publish": 0.07948,
+        "serialize": 0.229216,
+        "validate": 0.330616,
+        "verify": 0.63838
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "seconds": 3.035807,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "session-signature",
+      "wall": 3.215793,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "bindings": 0.004394,
+        "dartCaller": 7e-06,
+        "emit": 0.460968,
+        "execution": 9e-06,
+        "frontend": 1.263739,
+        "host": 0.077142,
+        "prepare": 0.067646,
+        "publish": 0.080243,
+        "serialize": 0.217547,
+        "validate": 0.327552,
+        "verify": 0.667361
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "seconds": 3.166606,
+      "signatureChanges": 1,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 2
+    },
+    {
+      "case": "session-undo",
+      "wall": 3.059788,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "bindings": 0.00355,
+        "dartCaller": 7e-06,
+        "emit": 0.497535,
+        "execution": 1.1e-05,
+        "frontend": 1.155291,
+        "host": 0.072517,
+        "prepare": 0.090482,
+        "publish": 0.077105,
+        "serialize": 0.186219,
+        "validate": 0.337678,
+        "verify": 0.604332
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "seconds": 3.024727,
+      "signatureChanges": 1,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 2
+    },
+    {
+      "case": "session-no-change",
+      "wall": 0.402559,
+      "affected": [],
+      "analyzerHit": true,
+      "changed": [],
+      "checked": [],
+      "emittedBodies": 0,
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "prepare": 0.071181,
+        "publish": 0.000997,
+        "validate": 0.325644
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 812,
+      "seconds": 0.397822,
+      "signatureChanges": 0,
+      "status": "up-to-date",
+      "target": "flutter",
+      "checkedCount": 0
+    },
+    {
+      "case": "session-body",
+      "wall": 2.909938,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "bindings": 0.017128,
+        "dartCaller": 7e-06,
+        "emit": 0.464634,
+        "execution": 1.3e-05,
+        "frontend": 0.870057,
+        "host": 0.201362,
+        "prepare": 0.067657,
+        "publish": 0.074159,
+        "serialize": 0.224746,
+        "validate": 0.31934,
+        "verify": 0.618719
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "seconds": 2.857822,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "session-signature",
+      "wall": 2.700525,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "bindings": 0.003918,
+        "dartCaller": 9e-06,
+        "emit": 0.411696,
+        "execution": 1.6e-05,
+        "frontend": 0.932548,
+        "host": 0.070176,
+        "prepare": 0.071377,
+        "publish": 0.075741,
+        "serialize": 0.149895,
+        "validate": 0.321621,
+        "verify": 0.606147
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "seconds": 2.643143,
+      "signatureChanges": 1,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 2
+    },
+    {
+      "case": "session-undo",
+      "wall": 2.731517,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "bindings": 0.003647,
+        "dartCaller": 8e-06,
+        "emit": 0.422194,
+        "execution": 1.3e-05,
+        "frontend": 0.929152,
+        "host": 0.069801,
+        "prepare": 0.079482,
+        "publish": 0.075567,
+        "serialize": 0.156749,
+        "validate": 0.328964,
+        "verify": 0.63459
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "seconds": 2.700166,
+      "signatureChanges": 1,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 2
+    },
+    {
+      "case": "session-no-change",
+      "wall": 0.422943,
+      "affected": [],
+      "analyzerHit": true,
+      "changed": [],
+      "checked": [],
+      "emittedBodies": 0,
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "prepare": 0.087923,
+        "publish": 0.000945,
+        "validate": 0.328609
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 812,
+      "seconds": 0.417477,
+      "signatureChanges": 0,
+      "status": "up-to-date",
+      "target": "flutter",
+      "checkedCount": 0
+    },
+    {
+      "case": "session-body",
+      "wall": 2.945715,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "bindings": 0.00348,
+        "dartCaller": 6e-06,
+        "emit": 0.547931,
+        "execution": 1.3e-05,
+        "frontend": 0.970753,
+        "host": 0.070172,
+        "prepare": 0.145211,
+        "publish": 0.073725,
+        "serialize": 0.156313,
+        "validate": 0.323369,
+        "verify": 0.606405
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "seconds": 2.897379,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "session-signature",
+      "wall": 2.893851,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "bindings": 0.003275,
+        "dartCaller": 7e-06,
+        "emit": 0.474519,
+        "execution": 1.3e-05,
+        "frontend": 1.049358,
+        "host": 0.074176,
+        "prepare": 0.073704,
+        "publish": 0.07837,
+        "serialize": 0.159537,
+        "validate": 0.326294,
+        "verify": 0.622045
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "seconds": 2.861296,
+      "signatureChanges": 1,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 2
+    },
+    {
+      "case": "session-undo",
+      "wall": 2.99023,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "bindings": 0.004235,
+        "dartCaller": 8e-06,
+        "emit": 0.541592,
+        "execution": 1.6e-05,
+        "frontend": 0.877489,
+        "host": 0.147339,
+        "prepare": 0.085084,
+        "publish": 0.07493,
+        "serialize": 0.247277,
+        "validate": 0.335889,
+        "verify": 0.620746
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "seconds": 2.934603,
+      "signatureChanges": 1,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 2
+    },
+    {
+      "case": "full-tests",
+      "wall": 50.616314,
+      "analyzerHit": false,
+      "emittedBodies": 812,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "test",
+      "phases": {
+        "bindings": 11.733667,
+        "dartCaller": 1.3e-05,
+        "emit": 2.513065,
+        "execution": 17.389927,
+        "frontend": 9.441714,
+        "host": 6.48696,
+        "prepare": 0.622974,
+        "publish": 0.000336,
+        "serialize": 0.784349,
+        "verify": 0.748966
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 49.72197,
+      "status": "full",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "incremental-tests",
+      "wall": 18.535951,
+      "affected": [],
+      "analyzerHit": true,
+      "changed": [],
+      "checked": [],
+      "emittedBodies": 0,
+      "hostHit": true,
+      "incremental": true,
+      "mode": "test",
+      "packagesHit": false,
+      "phases": {
+        "execution": 16.391641,
+        "prepare": 0.60639,
+        "publish": 0.075567,
+        "validate": 0.636038,
+        "verify": 0.041523
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 812,
+      "seconds": 17.751159,
+      "signatureChanges": 0,
+      "status": "retest",
+      "target": "flutter",
+      "checkedCount": 0
+    },
+    {
+      "case": "incremental-edited-tests",
+      "wall": 31.837103,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "mode": "test",
+      "packagesHit": false,
+      "phases": {
+        "bindings": 0.004099,
+        "dartCaller": 2e-05,
+        "emit": 1.408327,
+        "execution": 21.685834,
+        "frontend": 5.213455,
+        "host": 0.067842,
+        "prepare": 0.587843,
+        "publish": 0.102548,
+        "serialize": 0.749529,
+        "validate": 0.584924,
+        "verify": 0.655842
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "seconds": 31.060263,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "full-edited-tests",
+      "wall": 49.97654,
+      "analyzerHit": false,
+      "emittedBodies": 812,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "test",
+      "phases": {
+        "bindings": 11.766246,
+        "dartCaller": 1.3e-05,
+        "emit": 2.472873,
+        "execution": 17.742709,
+        "frontend": 8.635451,
+        "host": 6.25364,
+        "prepare": 0.596258,
+        "publish": 0.000305,
+        "serialize": 0.743059,
+        "verify": 0.623745
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 48.834298,
+      "status": "full",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "full-web-original",
+      "wall": 58.804703,
+      "analyzerHit": false,
+      "emittedBodies": 816,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "build",
+      "phases": {
+        "bindings": 11.606428,
+        "dartCaller": 22.832185,
+        "emit": 2.933169,
+        "execution": 0.179879,
+        "frontend": 9.504431,
+        "host": 7.615905,
+        "prepare": 0.572197,
+        "publish": 0.000186,
+        "serialize": 2.007645,
+        "verify": 0.698036
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 57.950061,
+      "status": "full",
+      "target": "web",
+      "checkedCount": 35
+    },
+    {
+      "case": "incremental-web-original",
+      "wall": 59.388594,
+      "affected": "all",
+      "analyzerHit": false,
+      "changed": "all",
+      "emittedBodies": 816,
+      "frontendReason": "initial",
+      "hostHit": false,
+      "incremental": true,
+      "mode": "build",
+      "phases": {
+        "bindings": 11.442229,
+        "dartCaller": 22.381003,
+        "emit": 3.29743,
+        "execution": 0.13272,
+        "frontend": 9.105185,
+        "host": 8.076809,
+        "prepare": 0.609931,
+        "publish": 0.154263,
+        "serialize": 1.788275,
+        "validate": 0.683878,
+        "verify": 0.654134
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 58.325856,
+      "signatureChanges": 1055,
+      "status": "cold",
+      "target": "web",
+      "checkedCount": 35
+    },
+    {
+      "case": "incremental-web-no-change",
+      "wall": 2.083929,
+      "affected": [],
+      "analyzerHit": true,
+      "changed": [],
+      "checked": [],
+      "emittedBodies": 0,
+      "hostHit": true,
+      "incremental": true,
+      "mode": "build",
+      "phases": {
+        "prepare": 0.562108,
+        "publish": 0.000909,
+        "validate": 0.720014
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 816,
+      "seconds": 1.283031,
+      "signatureChanges": 0,
+      "status": "up-to-date",
+      "target": "web",
+      "checkedCount": 0
+    },
+    {
+      "case": "full-web-body",
+      "wall": 55.67572,
+      "analyzerHit": false,
+      "emittedBodies": 816,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "build",
+      "phases": {
+        "bindings": 11.355706,
+        "dartCaller": 21.513624,
+        "emit": 2.826507,
+        "execution": 0.141257,
+        "frontend": 8.395618,
+        "host": 7.597435,
+        "prepare": 0.548547,
+        "publish": 0.000298,
+        "serialize": 1.844939,
+        "verify": 0.616569
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 54.840501,
+      "status": "full",
+      "target": "web",
+      "checkedCount": 35
+    },
+    {
+      "case": "incremental-web-body",
+      "wall": 33.465891,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "mode": "build",
+      "phases": {
+        "bindings": 0.003658,
+        "dartCaller": 21.587328,
+        "emit": 1.493527,
+        "execution": 0.133722,
+        "frontend": 5.453219,
+        "host": 0.07153,
+        "prepare": 0.542081,
+        "publish": 0.147301,
+        "serialize": 1.850249,
+        "validate": 0.723318,
+        "verify": 0.629262
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 815,
+      "seconds": 32.635194,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "web",
+      "checkedCount": 1
+    }
+  ],
+  "hashes": {
+    "original": {
+      "kernel.json": "399174f7a13b3db8ee64fc49ebd6a1bd15b4b3264105bd93844b05c28cc4572a",
+      "module.dill": "e77dcfe20df5686ff338e208b5751ab332b7ffb42a183b2f3a31cda4997478a8",
+      "app.dill": "6f4e8aef2915cd6bba38c619aafce28a1b6bd1981f93e03dd2aa8affb0a6560c",
+      "fir.json": "2bcb1f5121d949c9c77b5d343d29dfc1842fec02a5a0cf7552b90871e959821e",
+      "links.json": "d06029f54ade6db2204568da71cab411188a51f85c0e88a3c18873d2b9169842",
+      "verified.json": "85298f25c073a35b781b869caf40c73decb5a65d860ce0156e1d3d4fa9a902f7"
+    },
+    "body": {
+      "kernel.json": "1c6b0a524b77968af846adf98083bda78b5d508ed67bd8871047740cf5ca34f6",
+      "module.dill": "b2912350bd23dde5fc89cf0d9af028d49d977e28d3407e54a6e817c4abc5a293",
+      "app.dill": "6bd8982ffdfb04ede1222b2d05c99c9223dfbd44b0863f6990f458312ab75c4a",
+      "fir.json": "2bcb1f5121d949c9c77b5d343d29dfc1842fec02a5a0cf7552b90871e959821e",
+      "links.json": "d06029f54ade6db2204568da71cab411188a51f85c0e88a3c18873d2b9169842",
+      "verified.json": "85298f25c073a35b781b869caf40c73decb5a65d860ce0156e1d3d4fa9a902f7"
+    },
+    "signature": {
+      "kernel.json": "3d7fbd5a60e790d1b6fb0a0bf94af8e753a61b13cb99132b06929eab6e5abe77",
+      "module.dill": "899102895a24f21bf8850d6b699597f7104a76a9c9cdfdaf7f29dc1721c70ee3",
+      "app.dill": "bd845571430a1c6e56234890a4da13c341d3adda3064cba6e154144a6f4032a9",
+      "fir.json": "a9c48660f23266b585c7f7c6927901445acf990f0cea1cf02515c895e514a026",
+      "links.json": "d06029f54ade6db2204568da71cab411188a51f85c0e88a3c18873d2b9169842",
+      "verified.json": "85298f25c073a35b781b869caf40c73decb5a65d860ce0156e1d3d4fa9a902f7"
+    },
+    "web-original": {
+      "kernel.json": "399174f7a13b3db8ee64fc49ebd6a1bd15b4b3264105bd93844b05c28cc4572a",
+      "module.dill": "d004d61e60be776a16ff6d425799646aa3d198d104b705c4600b7cf1b021e0e8",
+      "app.dill": "49ac32c43865c34c9b37628808a6becf3f52df19cbc48c5dce1512e4142c35aa",
+      "fir.json": "2bcb1f5121d949c9c77b5d343d29dfc1842fec02a5a0cf7552b90871e959821e",
+      "links.json": "d06029f54ade6db2204568da71cab411188a51f85c0e88a3c18873d2b9169842",
+      "verified.json": "85298f25c073a35b781b869caf40c73decb5a65d860ce0156e1d3d4fa9a902f7",
+      "web/main.dart.js": "fae508f9db7be68336f54ef03b216ea9ed6f8fd6816f9b9c3e919ac585eeb088",
+      "main.dart.js.map": "d5127b794ba650d7f95ff31d8cf3fac06ec592b36aaa2a44a426ab8722c28d77"
+    },
+    "web-body": {
+      "kernel.json": "1c6b0a524b77968af846adf98083bda78b5d508ed67bd8871047740cf5ca34f6",
+      "module.dill": "0ed807c01b6037a6ed4a854b447d22dc71af03049c23113f0fa1cb10247d6865",
+      "app.dill": "23b5743288bc382440dbafd2dd4ef7d7ac68e792c3fbbf4c599f2f4cb4cc6d1b",
+      "fir.json": "2bcb1f5121d949c9c77b5d343d29dfc1842fec02a5a0cf7552b90871e959821e",
+      "links.json": "d06029f54ade6db2204568da71cab411188a51f85c0e88a3c18873d2b9169842",
+      "verified.json": "85298f25c073a35b781b869caf40c73decb5a65d860ce0156e1d3d4fa9a902f7",
+      "web/main.dart.js": "8baaced85a5f3c416b1256cc9691817ccd759e41d9b7e3827564e8306c1d4db2",
+      "main.dart.js.map": "d5127b794ba650d7f95ff31d8cf3fac06ec592b36aaa2a44a426ab8722c28d77"
+    }
+  }
+}

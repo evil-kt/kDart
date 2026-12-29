@@ -1,0 +1,7 @@
+{
+  "name": "reader",
+  "flutter": true,
+  "kotlin": ["Reader.kt"],
+  "libraries": ["kflutter.dart", "cover.dart"],
+  "entry": "main.dart"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "counter",
+  "flutter": true,
+  "kotlin": ["Counter.kt"],
+  "libraries": ["kflutter.dart"],
+  "entry": "main.dart"
+}

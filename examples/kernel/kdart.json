@@ -1,0 +1,6 @@
+{
+  "name": "page_turns",
+  "backend": "kernel",
+  "kotlin": ["Pages.kt", "Main.kt"],
+  "libraries": []
+}

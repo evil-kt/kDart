@@ -1,0 +1,4311 @@
+{
+  "complete": true,
+  "application": "FlLegado",
+  "time": "2026-12-27T11:05:02.534175+00:00",
+  "system": "Darwin",
+  "architecture": "arm64",
+  "units": "seconds",
+  "offline": true,
+  "rounds": 6,
+  "medians": {
+    "check-body": {
+      "n": 6,
+      "median": 0.378166,
+      "min": 0.344852,
+      "max": 0.4282
+    },
+    "check-distinct": {
+      "n": 8,
+      "median": 0.401206,
+      "min": 0.371558,
+      "max": 0.441832
+    },
+    "check-signature": {
+      "n": 6,
+      "median": 0.564855,
+      "min": 0.528015,
+      "max": 0.679101
+    },
+    "check-start": {
+      "n": 1,
+      "median": 25.829854,
+      "min": 25.829854,
+      "max": 25.829854
+    },
+    "check-unchanged": {
+      "n": 6,
+      "median": 0.05289,
+      "min": 0.051439,
+      "max": 0.055435
+    },
+    "check-undo": {
+      "n": 6,
+      "median": 0.572931,
+      "min": 0.505909,
+      "max": 0.747388
+    },
+    "check-warmup": {
+      "n": 2,
+      "median": 0.502271,
+      "min": 0.439667,
+      "max": 0.564875
+    },
+    "cli-body": {
+      "n": 6,
+      "median": 6.04365,
+      "min": 5.912939,
+      "max": 6.698754
+    },
+    "delta-body": {
+      "n": 6,
+      "median": 0.238521,
+      "min": 0.229024,
+      "max": 0.262768
+    },
+    "delta-distinct": {
+      "n": 8,
+      "median": 0.265417,
+      "min": 0.24075,
+      "max": 0.305986
+    },
+    "delta-signature": {
+      "n": 6,
+      "median": 0.398167,
+      "min": 0.374135,
+      "max": 0.46964
+    },
+    "delta-start": {
+      "n": 1,
+      "median": 25.151636,
+      "min": 25.151636,
+      "max": 25.151636
+    },
+    "delta-unchanged": {
+      "n": 6,
+      "median": 0.030424,
+      "min": 0.029276,
+      "max": 0.031135
+    },
+    "delta-undo": {
+      "n": 6,
+      "median": 0.382207,
+      "min": 0.352523,
+      "max": 0.47853
+    },
+    "delta-warmup": {
+      "n": 2,
+      "median": 0.368868,
+      "min": 0.335017,
+      "max": 0.402718
+    },
+    "full": {
+      "n": 11,
+      "median": 29.626073,
+      "min": 27.006283,
+      "max": 31.706309
+    },
+    "promote": {
+      "n": 1,
+      "median": 0.305014,
+      "min": 0.305014,
+      "max": 0.305014
+    },
+    "reset": {
+      "n": 1,
+      "median": 0.417802,
+      "min": 0.417802,
+      "max": 0.417802
+    }
+  },
+  "rules": {
+    "base": "fun recentBooks(books: List<Book>) = books.take(5)",
+    "body": "fun recentBooks(books: List<Book>) = books.take(6)",
+    "signature": "fun recentBooks(books: List<Book>, limit: Int = 6) = books.take(limit)",
+    "7": "fun recentBooks(books: List<Book>) = books.take(7)",
+    "12": "fun recentBooks(books: List<Book>) = books.take(12)",
+    "23": "fun recentBooks(books: List<Book>) = books.take(23)",
+    "104": "fun recentBooks(books: List<Book>) = books.take(104)",
+    "25": "fun recentBooks(books: List<Book>) = books.take(25)",
+    "8": "fun recentBooks(books: List<Book>) = books.take(8)",
+    "127": "fun recentBooks(books: List<Book>) = books.take(127)",
+    "11": "fun recentBooks(books: List<Book>) = books.take(11)"
+  },
+  "hashes": {
+    "base": {
+      "kernel.json": "399174f7a13b3db8ee64fc49ebd6a1bd15b4b3264105bd93844b05c28cc4572a",
+      "module.dill": "e77dcfe20df5686ff338e208b5751ab332b7ffb42a183b2f3a31cda4997478a8",
+      "app.dill": "6f4e8aef2915cd6bba38c619aafce28a1b6bd1981f93e03dd2aa8affb0a6560c",
+      "fir.json": "2bcb1f5121d949c9c77b5d343d29dfc1842fec02a5a0cf7552b90871e959821e",
+      "links.json": "d06029f54ade6db2204568da71cab411188a51f85c0e88a3c18873d2b9169842",
+      "verified.json": "85298f25c073a35b781b869caf40c73decb5a65d860ce0156e1d3d4fa9a902f7"
+    },
+    "body": {
+      "kernel.json": "1c6b0a524b77968af846adf98083bda78b5d508ed67bd8871047740cf5ca34f6",
+      "module.dill": "b2912350bd23dde5fc89cf0d9af028d49d977e28d3407e54a6e817c4abc5a293",
+      "app.dill": "6bd8982ffdfb04ede1222b2d05c99c9223dfbd44b0863f6990f458312ab75c4a",
+      "fir.json": "2bcb1f5121d949c9c77b5d343d29dfc1842fec02a5a0cf7552b90871e959821e",
+      "links.json": "d06029f54ade6db2204568da71cab411188a51f85c0e88a3c18873d2b9169842",
+      "verified.json": "85298f25c073a35b781b869caf40c73decb5a65d860ce0156e1d3d4fa9a902f7"
+    },
+    "signature": {
+      "kernel.json": "3d7fbd5a60e790d1b6fb0a0bf94af8e753a61b13cb99132b06929eab6e5abe77",
+      "module.dill": "899102895a24f21bf8850d6b699597f7104a76a9c9cdfdaf7f29dc1721c70ee3",
+      "app.dill": "bd845571430a1c6e56234890a4da13c341d3adda3064cba6e154144a6f4032a9",
+      "fir.json": "a9c48660f23266b585c7f7c6927901445acf990f0cea1cf02515c895e514a026",
+      "links.json": "d06029f54ade6db2204568da71cab411188a51f85c0e88a3c18873d2b9169842",
+      "verified.json": "85298f25c073a35b781b869caf40c73decb5a65d860ce0156e1d3d4fa9a902f7"
+    },
+    "7": {
+      "kernel.json": "c9e4bd92000173c5e0082323fcbed9efde55e9d45da7a68a752f9cd53c83ad9b",
+      "module.dill": "74657129d417cc08ed2b44467fbb44eb4b01388dffdceeadf0b62e895620d550",
+      "app.dill": "e6f89fe7947b3b172bcd646f7e6ebb9d98b19f71280fa95e9fdeda86e5a0bda0",
+      "fir.json": "2bcb1f5121d949c9c77b5d343d29dfc1842fec02a5a0cf7552b90871e959821e",
+      "links.json": "d06029f54ade6db2204568da71cab411188a51f85c0e88a3c18873d2b9169842",
+      "verified.json": "85298f25c073a35b781b869caf40c73decb5a65d860ce0156e1d3d4fa9a902f7"
+    },
+    "12": {
+      "kernel.json": "8aac1b01a4a3339fb615fbedb7a51cf452580100d113a0913a9869d9cb10ef83",
+      "module.dill": "d6bd4e002f14ac28f838a403ac0fd6effd8bbeed241b8179be5cbb1e9b022321",
+      "app.dill": "4b06380b542fc55b376b53d6850b9479548ebe5ae1137f3d14639995da78421a",
+      "fir.json": "a55b46838f17de4facc38bbc2b3a24fe4fac6f61d285c2bacba505d4138ae7d1",
+      "links.json": "d06029f54ade6db2204568da71cab411188a51f85c0e88a3c18873d2b9169842",
+      "verified.json": "85298f25c073a35b781b869caf40c73decb5a65d860ce0156e1d3d4fa9a902f7"
+    },
+    "23": {
+      "kernel.json": "814c3cd7b2c5be199fd1d0b0096f918ae19dadf77879e00a9bcbbd277275621f",
+      "module.dill": "0e151a53c750d6328eb638a5e137fae8293a41cc08a11f7997d5fee412f85f9f",
+      "app.dill": "f15ae178ccbc16720d1cb9f0892b15e0ecc3a17e9241ecd5eaaf1c60c1d88aac",
+      "fir.json": "a55b46838f17de4facc38bbc2b3a24fe4fac6f61d285c2bacba505d4138ae7d1",
+      "links.json": "d06029f54ade6db2204568da71cab411188a51f85c0e88a3c18873d2b9169842",
+      "verified.json": "85298f25c073a35b781b869caf40c73decb5a65d860ce0156e1d3d4fa9a902f7"
+    },
+    "104": {
+      "kernel.json": "fd8f2e36f5114e1a4847f75acce87ffe5ed035d272e282b322614edf40eef8b1",
+      "module.dill": "081185f1dab076ca6aa20b65733c7cbb1de6f70a9d59e93ab10386424470a0b8",
+      "app.dill": "ffd23c54811d43bcdd8f2440484fd747d9022f348562621f9cbd7f246e93fbfd",
+      "fir.json": "4bc47f56295600de3827ef7b85e1243f5c126ea5eea0fdbfab6513fe8988b0f7",
+      "links.json": "d06029f54ade6db2204568da71cab411188a51f85c0e88a3c18873d2b9169842",
+      "verified.json": "85298f25c073a35b781b869caf40c73decb5a65d860ce0156e1d3d4fa9a902f7"
+    },
+    "25": {
+      "kernel.json": "25648baaf5433f7c0bcb2182f4b62303aee8aaf0051465955ac39bf7d888f8ac",
+      "module.dill": "7b6355456952ebe19f3c7cacfc69e7f64e1dd7da82a561f782fbcf38fc8c4675",
+      "app.dill": "ce9a30acd74983c0473f7ef2a488432ed66a12a87cbef1ffe3e7d17ee6a55db2",
+      "fir.json": "a55b46838f17de4facc38bbc2b3a24fe4fac6f61d285c2bacba505d4138ae7d1",
+      "links.json": "d06029f54ade6db2204568da71cab411188a51f85c0e88a3c18873d2b9169842",
+      "verified.json": "85298f25c073a35b781b869caf40c73decb5a65d860ce0156e1d3d4fa9a902f7"
+    },
+    "8": {
+      "kernel.json": "de6ade70fb1dc914b3da427446439fdcce3f38a2a67b74cf63816cfac2ab90b9",
+      "module.dill": "20616a2ed143a7dec637aa77a5f52a91a726cdcecd8f4dcd5dfb0f2a19973287",
+      "app.dill": "c7c709856f7071241b341b23b2a726ca60033ac1cc740a1af087e2a3abcc3d2e",
+      "fir.json": "2bcb1f5121d949c9c77b5d343d29dfc1842fec02a5a0cf7552b90871e959821e",
+      "links.json": "d06029f54ade6db2204568da71cab411188a51f85c0e88a3c18873d2b9169842",
+      "verified.json": "85298f25c073a35b781b869caf40c73decb5a65d860ce0156e1d3d4fa9a902f7"
+    },
+    "127": {
+      "kernel.json": "3a94555488f36d9303d35589914a063646c0d8550cb51e65c01894b834b6dfba",
+      "module.dill": "ca0cba27a9bc664afbd8f3f33660bc9e839d4e6548dc4fd67c6b7f36fa95ed5c",
+      "app.dill": "61422592cfd5d08ea5243804175424f08425890ce8a5b408cc90acf725f7e3f5",
+      "fir.json": "4bc47f56295600de3827ef7b85e1243f5c126ea5eea0fdbfab6513fe8988b0f7",
+      "links.json": "d06029f54ade6db2204568da71cab411188a51f85c0e88a3c18873d2b9169842",
+      "verified.json": "85298f25c073a35b781b869caf40c73decb5a65d860ce0156e1d3d4fa9a902f7"
+    },
+    "11": {
+      "kernel.json": "889deb42d078cb817b050d52a20b87192e196fc30b09091c58ebe3ef8fb18daf",
+      "module.dill": "b5ec7d6022189a844f99c6fc52aa6e821bc177138522971c7ea62183499f0094",
+      "app.dill": "d28de9bff4fab9773a197eb67055b43dd5814a0bf6e3248c15b2ce6be92ba0a0",
+      "fir.json": "a55b46838f17de4facc38bbc2b3a24fe4fac6f61d285c2bacba505d4138ae7d1",
+      "links.json": "d06029f54ade6db2204568da71cab411188a51f85c0e88a3c18873d2b9169842",
+      "verified.json": "85298f25c073a35b781b869caf40c73decb5a65d860ce0156e1d3d4fa9a902f7"
+    }
+  },
+  "samples": [
+    {
+      "case": "full",
+      "input": "base",
+      "wall": 31.695896,
+      "analyzerHit": false,
+      "emittedBodies": 812,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "check",
+      "phases": {
+        "bindings": 10.760268,
+        "dartCaller": 1.5e-05,
+        "emit": 2.470433,
+        "execution": 9e-06,
+        "frontend": 9.598875,
+        "host": 6.254862,
+        "prepare": 0.471306,
+        "publish": 0.00015,
+        "serialize": 0.797671,
+        "verify": 0.665464
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 31.019054,
+      "status": "full",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "full",
+      "input": "body",
+      "wall": 28.043883,
+      "analyzerHit": false,
+      "emittedBodies": 812,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "check",
+      "phases": {
+        "bindings": 10.109825,
+        "dartCaller": 1.4e-05,
+        "emit": 2.233031,
+        "execution": 1.1e-05,
+        "frontend": 7.508166,
+        "host": 5.543558,
+        "prepare": 0.489217,
+        "publish": 0.000218,
+        "serialize": 0.708702,
+        "verify": 0.680523
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 27.273264,
+      "status": "full",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "full",
+      "input": "signature",
+      "wall": 27.441876,
+      "analyzerHit": false,
+      "emittedBodies": 812,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "check",
+      "phases": {
+        "bindings": 9.940155,
+        "dartCaller": 1.4e-05,
+        "emit": 2.282687,
+        "execution": 1.2e-05,
+        "frontend": 7.332634,
+        "host": 5.524999,
+        "prepare": 0.449823,
+        "publish": 0.000216,
+        "serialize": 0.67104,
+        "verify": 0.594629
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 26.796207,
+      "status": "full",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "full",
+      "input": "7",
+      "wall": 28.037731,
+      "analyzerHit": false,
+      "emittedBodies": 812,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "check",
+      "phases": {
+        "bindings": 9.834442,
+        "dartCaller": 1.4e-05,
+        "emit": 2.458076,
+        "execution": 9e-06,
+        "frontend": 7.609949,
+        "host": 5.547904,
+        "prepare": 0.453229,
+        "publish": 0.000227,
+        "serialize": 0.750098,
+        "verify": 0.683412
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 27.33736,
+      "status": "full",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "full",
+      "input": "12",
+      "wall": 29.945835,
+      "analyzerHit": false,
+      "emittedBodies": 812,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "check",
+      "phases": {
+        "bindings": 11.739102,
+        "dartCaller": 1.1e-05,
+        "emit": 2.368807,
+        "execution": 1.1e-05,
+        "frontend": 7.648669,
+        "host": 5.573945,
+        "prepare": 0.505478,
+        "publish": 0.000231,
+        "serialize": 0.759392,
+        "verify": 0.606545
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 29.202192,
+      "status": "full",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "full",
+      "input": "23",
+      "wall": 30.727444,
+      "analyzerHit": false,
+      "emittedBodies": 812,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "check",
+      "phases": {
+        "bindings": 10.298161,
+        "dartCaller": 1.2e-05,
+        "emit": 2.514279,
+        "execution": 1.1e-05,
+        "frontend": 9.275567,
+        "host": 6.107666,
+        "prepare": 0.45075,
+        "publish": 0.000243,
+        "serialize": 0.765164,
+        "verify": 0.657762
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 30.069614,
+      "status": "full",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "full",
+      "input": "104",
+      "wall": 28.050793,
+      "analyzerHit": false,
+      "emittedBodies": 812,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "check",
+      "phases": {
+        "bindings": 10.304508,
+        "dartCaller": 1.2e-05,
+        "emit": 2.300589,
+        "execution": 1.1e-05,
+        "frontend": 7.32224,
+        "host": 5.467027,
+        "prepare": 0.498376,
+        "publish": 0.000218,
+        "serialize": 0.678969,
+        "verify": 0.665173
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 27.237123,
+      "status": "full",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "full",
+      "input": "25",
+      "wall": 31.706309,
+      "analyzerHit": false,
+      "emittedBodies": 812,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "check",
+      "phases": {
+        "bindings": 10.458139,
+        "dartCaller": 2.8e-05,
+        "emit": 3.008776,
+        "execution": 1e-05,
+        "frontend": 9.284914,
+        "host": 6.21324,
+        "prepare": 0.453095,
+        "publish": 0.000256,
+        "serialize": 0.924556,
+        "verify": 0.700771
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 31.043784,
+      "status": "full",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "full",
+      "input": "8",
+      "wall": 30.630064,
+      "analyzerHit": false,
+      "emittedBodies": 812,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "check",
+      "phases": {
+        "bindings": 11.156129,
+        "dartCaller": 1.3e-05,
+        "emit": 2.397303,
+        "execution": 1.4e-05,
+        "frontend": 8.352021,
+        "host": 5.836559,
+        "prepare": 0.663516,
+        "publish": 0.000224,
+        "serialize": 0.690476,
+        "verify": 0.668417
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 29.764671,
+      "status": "full",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "full",
+      "input": "127",
+      "wall": 29.626073,
+      "analyzerHit": false,
+      "emittedBodies": 812,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "check",
+      "phases": {
+        "bindings": 10.954794,
+        "dartCaller": 1.4e-05,
+        "emit": 2.186892,
+        "execution": 1e-05,
+        "frontend": 8.150261,
+        "host": 5.900617,
+        "prepare": 0.471579,
+        "publish": 0.000211,
+        "serialize": 0.64821,
+        "verify": 0.6118
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 28.924387,
+      "status": "full",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "full",
+      "input": "11",
+      "wall": 27.006283,
+      "analyzerHit": false,
+      "emittedBodies": 812,
+      "hostHit": false,
+      "incremental": false,
+      "mode": "check",
+      "phases": {
+        "bindings": 9.747139,
+        "dartCaller": 1.4e-05,
+        "emit": 2.276017,
+        "execution": 9e-06,
+        "frontend": 7.273659,
+        "host": 5.358067,
+        "prepare": 0.441998,
+        "publish": 0.000234,
+        "serialize": 0.667168,
+        "verify": 0.616253
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "seconds": 26.380558,
+      "status": "full",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "check-start",
+      "input": "base",
+      "wall": 25.829854,
+      "affected": "all",
+      "analyzerHit": false,
+      "changed": "all",
+      "emittedBodies": 812,
+      "frontendReason": "initial",
+      "hostHit": false,
+      "incremental": true,
+      "loweredFiles": 34,
+      "mode": "check",
+      "packagesHit": false,
+      "parsed": 59,
+      "phases": {
+        "bindings": 9.7586,
+        "dartCaller": 8e-06,
+        "emit": 2.146115,
+        "execution": 7e-06,
+        "frontend": 7.231896,
+        "host": 5.18386,
+        "prepare": 0.482161,
+        "publish": 0.010913,
+        "serialize": 1e-06,
+        "validate": 0.325155,
+        "verify": 0.059249
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "reusedFir": 0,
+      "reusedHost": false,
+      "seconds": 25.197964,
+      "signatureChanges": 1055,
+      "status": "cold",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "check-warmup",
+      "input": "body",
+      "wall": 0.564875,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "ReadingRules.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002306,
+        "dartCaller": 7e-06,
+        "emit": 0.22725,
+        "execution": 8e-06,
+        "frontend": 0.222622,
+        "host": 0.005131,
+        "prepare": 0.006804,
+        "publish": 0.009546,
+        "serialize": 1e-06,
+        "validate": 0.021477,
+        "verify": 0.054984
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.550136,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "check-warmup",
+      "input": "base",
+      "wall": 0.439667,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "ReadingRules.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.001995,
+        "dartCaller": 6e-06,
+        "emit": 0.148971,
+        "execution": 6e-06,
+        "frontend": 0.157916,
+        "host": 0.005122,
+        "prepare": 0.006679,
+        "publish": 0.008605,
+        "serialize": 1e-06,
+        "validate": 0.041151,
+        "verify": 0.054995
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.425446,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "check-unchanged",
+      "input": "base",
+      "wall": 0.051439,
+      "affected": [],
+      "analyzerHit": true,
+      "changed": [],
+      "checked": [],
+      "emittedBodies": 0,
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "prepare": 0.006268,
+        "publish": 0.000985,
+        "validate": 0.041924
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 812,
+      "seconds": 0.049178,
+      "signatureChanges": 0,
+      "status": "up-to-date",
+      "target": "flutter",
+      "checkedCount": 0
+    },
+    {
+      "case": "check-body",
+      "input": "body",
+      "wall": 0.418281,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "ReadingRules.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002267,
+        "dartCaller": 7e-06,
+        "emit": 0.155674,
+        "execution": 6e-06,
+        "frontend": 0.147658,
+        "host": 0.004978,
+        "prepare": 0.006519,
+        "publish": 0.008874,
+        "serialize": 1e-06,
+        "validate": 0.019458,
+        "verify": 0.054605
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.400047,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "check-signature",
+      "input": "signature",
+      "wall": 0.678852,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.00204,
+        "dartCaller": 7e-06,
+        "emit": 0.185998,
+        "execution": 6e-06,
+        "frontend": 0.352044,
+        "host": 0.005236,
+        "prepare": 0.007443,
+        "publish": 0.008678,
+        "serialize": 1e-06,
+        "validate": 0.043546,
+        "verify": 0.057636
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.662635,
+      "signatureChanges": 1,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 2
+    },
+    {
+      "case": "check-undo",
+      "input": "base",
+      "wall": 0.595756,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002714,
+        "dartCaller": 7e-06,
+        "emit": 0.16443,
+        "execution": 7e-06,
+        "frontend": 0.270381,
+        "host": 0.005311,
+        "prepare": 0.007345,
+        "publish": 0.010096,
+        "serialize": 1e-06,
+        "validate": 0.043436,
+        "verify": 0.062099
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.565827,
+      "signatureChanges": 1,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 2
+    },
+    {
+      "case": "check-unchanged",
+      "input": "base",
+      "wall": 0.052361,
+      "affected": [],
+      "analyzerHit": true,
+      "changed": [],
+      "checked": [],
+      "emittedBodies": 0,
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "prepare": 0.006556,
+        "publish": 0.000897,
+        "validate": 0.042515
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 812,
+      "seconds": 0.049969,
+      "signatureChanges": 0,
+      "status": "up-to-date",
+      "target": "flutter",
+      "checkedCount": 0
+    },
+    {
+      "case": "check-body",
+      "input": "body",
+      "wall": 0.4282,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "ReadingRules.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002241,
+        "dartCaller": 7e-06,
+        "emit": 0.169234,
+        "execution": 7e-06,
+        "frontend": 0.141535,
+        "host": 0.005095,
+        "prepare": 0.005979,
+        "publish": 0.009273,
+        "serialize": 1e-06,
+        "validate": 0.020291,
+        "verify": 0.059501
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.413164,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "check-signature",
+      "input": "signature",
+      "wall": 0.679101,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002645,
+        "dartCaller": 7e-06,
+        "emit": 0.181532,
+        "execution": 8e-06,
+        "frontend": 0.347004,
+        "host": 0.005868,
+        "prepare": 0.007916,
+        "publish": 0.010034,
+        "serialize": 1e-06,
+        "validate": 0.046275,
+        "verify": 0.064251
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.665542,
+      "signatureChanges": 1,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 2
+    },
+    {
+      "case": "check-undo",
+      "input": "base",
+      "wall": 0.747388,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002475,
+        "dartCaller": 7e-06,
+        "emit": 0.180476,
+        "execution": 6e-06,
+        "frontend": 0.425096,
+        "host": 0.006683,
+        "prepare": 0.006626,
+        "publish": 0.009711,
+        "serialize": 1e-06,
+        "validate": 0.044879,
+        "verify": 0.056672
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.732631,
+      "signatureChanges": 1,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 2
+    },
+    {
+      "case": "check-unchanged",
+      "input": "base",
+      "wall": 0.055435,
+      "affected": [],
+      "analyzerHit": true,
+      "changed": [],
+      "checked": [],
+      "emittedBodies": 0,
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "prepare": 0.007339,
+        "publish": 0.000996,
+        "validate": 0.044627
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 812,
+      "seconds": 0.052962,
+      "signatureChanges": 0,
+      "status": "up-to-date",
+      "target": "flutter",
+      "checkedCount": 0
+    },
+    {
+      "case": "check-body",
+      "input": "body",
+      "wall": 0.379948,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "ReadingRules.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002912,
+        "dartCaller": 9e-06,
+        "emit": 0.122092,
+        "execution": 7e-06,
+        "frontend": 0.138299,
+        "host": 0.005119,
+        "prepare": 0.007128,
+        "publish": 0.009862,
+        "serialize": 1e-06,
+        "validate": 0.021526,
+        "verify": 0.057339
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.364295,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "check-signature",
+      "input": "signature",
+      "wall": 0.56408,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002868,
+        "dartCaller": 9e-06,
+        "emit": 0.143728,
+        "execution": 7e-06,
+        "frontend": 0.281175,
+        "host": 0.005342,
+        "prepare": 0.007251,
+        "publish": 0.009276,
+        "serialize": 1e-06,
+        "validate": 0.044642,
+        "verify": 0.055191
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.54949,
+      "signatureChanges": 1,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 2
+    },
+    {
+      "case": "check-undo",
+      "input": "base",
+      "wall": 0.586456,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.001999,
+        "dartCaller": 7e-06,
+        "emit": 0.148773,
+        "execution": 6e-06,
+        "frontend": 0.267579,
+        "host": 0.005667,
+        "prepare": 0.008473,
+        "publish": 0.013424,
+        "serialize": 1e-06,
+        "validate": 0.04286,
+        "verify": 0.079904
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.568693,
+      "signatureChanges": 1,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 2
+    },
+    {
+      "case": "check-unchanged",
+      "input": "base",
+      "wall": 0.053258,
+      "affected": [],
+      "analyzerHit": true,
+      "changed": [],
+      "checked": [],
+      "emittedBodies": 0,
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "prepare": 0.007064,
+        "publish": 0.000874,
+        "validate": 0.043018
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 812,
+      "seconds": 0.050956,
+      "signatureChanges": 0,
+      "status": "up-to-date",
+      "target": "flutter",
+      "checkedCount": 0
+    },
+    {
+      "case": "check-body",
+      "input": "body",
+      "wall": 0.376383,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "ReadingRules.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002584,
+        "dartCaller": 7e-06,
+        "emit": 0.127157,
+        "execution": 9e-06,
+        "frontend": 0.13125,
+        "host": 0.005025,
+        "prepare": 0.007256,
+        "publish": 0.010198,
+        "serialize": 1e-06,
+        "validate": 0.02144,
+        "verify": 0.057329
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.362255,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "check-signature",
+      "input": "signature",
+      "wall": 0.56095,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002229,
+        "dartCaller": 7e-06,
+        "emit": 0.13185,
+        "execution": 6e-06,
+        "frontend": 0.293584,
+        "host": 0.004951,
+        "prepare": 0.006675,
+        "publish": 0.009505,
+        "serialize": 1e-06,
+        "validate": 0.044925,
+        "verify": 0.054561
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.548295,
+      "signatureChanges": 1,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 2
+    },
+    {
+      "case": "check-undo",
+      "input": "base",
+      "wall": 0.559405,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002206,
+        "dartCaller": 8e-06,
+        "emit": 0.135645,
+        "execution": 8e-06,
+        "frontend": 0.251434,
+        "host": 0.005506,
+        "prepare": 0.006693,
+        "publish": 0.009621,
+        "serialize": 1e-06,
+        "validate": 0.043542,
+        "verify": 0.089111
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.543775,
+      "signatureChanges": 1,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 2
+    },
+    {
+      "case": "check-unchanged",
+      "input": "base",
+      "wall": 0.054312,
+      "affected": [],
+      "analyzerHit": true,
+      "changed": [],
+      "checked": [],
+      "emittedBodies": 0,
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "prepare": 0.006285,
+        "publish": 0.000924,
+        "validate": 0.044782
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 812,
+      "seconds": 0.05199,
+      "signatureChanges": 0,
+      "status": "up-to-date",
+      "target": "flutter",
+      "checkedCount": 0
+    },
+    {
+      "case": "check-body",
+      "input": "body",
+      "wall": 0.368666,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "ReadingRules.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002398,
+        "dartCaller": 7e-06,
+        "emit": 0.116587,
+        "execution": 6e-06,
+        "frontend": 0.123525,
+        "host": 0.005079,
+        "prepare": 0.006075,
+        "publish": 0.010488,
+        "serialize": 1e-06,
+        "validate": 0.019683,
+        "verify": 0.069421
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.35327,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "check-signature",
+      "input": "signature",
+      "wall": 0.565631,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.00249,
+        "dartCaller": 1.5e-05,
+        "emit": 0.156129,
+        "execution": 6e-06,
+        "frontend": 0.251431,
+        "host": 0.007266,
+        "prepare": 0.007517,
+        "publish": 0.010038,
+        "serialize": 2e-06,
+        "validate": 0.046015,
+        "verify": 0.068508
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.549417,
+      "signatureChanges": 1,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 2
+    },
+    {
+      "case": "check-undo",
+      "input": "base",
+      "wall": 0.505909,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.001981,
+        "dartCaller": 7e-06,
+        "emit": 0.1356,
+        "execution": 6e-06,
+        "frontend": 0.228857,
+        "host": 0.005541,
+        "prepare": 0.007502,
+        "publish": 0.008973,
+        "serialize": 1e-06,
+        "validate": 0.042336,
+        "verify": 0.060895
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.491697,
+      "signatureChanges": 1,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 2
+    },
+    {
+      "case": "check-unchanged",
+      "input": "base",
+      "wall": 0.052522,
+      "affected": [],
+      "analyzerHit": true,
+      "changed": [],
+      "checked": [],
+      "emittedBodies": 0,
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "prepare": 0.006192,
+        "publish": 0.00135,
+        "validate": 0.042515
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 812,
+      "seconds": 0.050058,
+      "signatureChanges": 0,
+      "status": "up-to-date",
+      "target": "flutter",
+      "checkedCount": 0
+    },
+    {
+      "case": "check-body",
+      "input": "body",
+      "wall": 0.344852,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "ReadingRules.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002396,
+        "dartCaller": 7e-06,
+        "emit": 0.113487,
+        "execution": 8e-06,
+        "frontend": 0.113228,
+        "host": 0.005037,
+        "prepare": 0.007014,
+        "publish": 0.009513,
+        "serialize": 1e-06,
+        "validate": 0.020395,
+        "verify": 0.057383
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.328469,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "check-signature",
+      "input": "signature",
+      "wall": 0.528015,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002101,
+        "dartCaller": 8e-06,
+        "emit": 0.128611,
+        "execution": 5e-06,
+        "frontend": 0.260473,
+        "host": 0.005508,
+        "prepare": 0.007572,
+        "publish": 0.009383,
+        "serialize": 1e-06,
+        "validate": 0.044412,
+        "verify": 0.05488
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.512953,
+      "signatureChanges": 1,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 2
+    },
+    {
+      "case": "check-undo",
+      "input": "base",
+      "wall": 0.52541,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002133,
+        "dartCaller": 7e-06,
+        "emit": 0.157522,
+        "execution": 6e-06,
+        "frontend": 0.230292,
+        "host": 0.005415,
+        "prepare": 0.006125,
+        "publish": 0.009564,
+        "serialize": 1e-06,
+        "validate": 0.041478,
+        "verify": 0.056723
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.509265,
+      "signatureChanges": 1,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 2
+    },
+    {
+      "case": "check-distinct",
+      "input": "7",
+      "wall": 0.403539,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "ReadingRules.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002222,
+        "dartCaller": 9e-06,
+        "emit": 0.121925,
+        "execution": 7e-06,
+        "frontend": 0.142119,
+        "host": 0.005299,
+        "prepare": 0.008079,
+        "publish": 0.009291,
+        "serialize": 1e-06,
+        "validate": 0.044857,
+        "verify": 0.056853
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.390661,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "check-distinct",
+      "input": "12",
+      "wall": 0.441832,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.00236,
+        "dartCaller": 9e-06,
+        "emit": 0.126074,
+        "execution": 6e-06,
+        "frontend": 0.151674,
+        "host": 0.005463,
+        "prepare": 0.030251,
+        "publish": 0.008982,
+        "serialize": 1e-06,
+        "validate": 0.04742,
+        "verify": 0.0544
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.42664,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "check-distinct",
+      "input": "23",
+      "wall": 0.371558,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "ReadingRules.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002198,
+        "dartCaller": 8e-06,
+        "emit": 0.111814,
+        "execution": 8e-06,
+        "frontend": 0.118575,
+        "host": 0.005261,
+        "prepare": 0.00698,
+        "publish": 0.009433,
+        "serialize": 1e-06,
+        "validate": 0.045354,
+        "verify": 0.058472
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.358102,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "check-distinct",
+      "input": "104",
+      "wall": 0.383653,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002282,
+        "dartCaller": 6e-06,
+        "emit": 0.123415,
+        "execution": 5e-06,
+        "frontend": 0.123984,
+        "host": 0.005154,
+        "prepare": 0.00758,
+        "publish": 0.008873,
+        "serialize": 1e-06,
+        "validate": 0.045093,
+        "verify": 0.052227
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.36862,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "check-distinct",
+      "input": "25",
+      "wall": 0.423799,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.003027,
+        "dartCaller": 7e-06,
+        "emit": 0.117856,
+        "execution": 6e-06,
+        "frontend": 0.170784,
+        "host": 0.005249,
+        "prepare": 0.006582,
+        "publish": 0.009279,
+        "serialize": 1e-06,
+        "validate": 0.042862,
+        "verify": 0.052744
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.408397,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "check-distinct",
+      "input": "8",
+      "wall": 0.398873,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002094,
+        "dartCaller": 7e-06,
+        "emit": 0.1333,
+        "execution": 5e-06,
+        "frontend": 0.131382,
+        "host": 0.00506,
+        "prepare": 0.006781,
+        "publish": 0.008961,
+        "serialize": 1e-06,
+        "validate": 0.044609,
+        "verify": 0.053333
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.385531,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "check-distinct",
+      "input": "127",
+      "wall": 0.427267,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002168,
+        "dartCaller": 8e-06,
+        "emit": 0.129215,
+        "execution": 5e-06,
+        "frontend": 0.156862,
+        "host": 0.005456,
+        "prepare": 0.00643,
+        "publish": 0.009482,
+        "serialize": 1e-06,
+        "validate": 0.04666,
+        "verify": 0.055847
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.412133,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "check-distinct",
+      "input": "11",
+      "wall": 0.372165,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002214,
+        "dartCaller": 7e-06,
+        "emit": 0.115879,
+        "execution": 6e-06,
+        "frontend": 0.127419,
+        "host": 0.005158,
+        "prepare": 0.006333,
+        "publish": 0.008411,
+        "serialize": 1e-06,
+        "validate": 0.044063,
+        "verify": 0.050549
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.36004,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "delta-start",
+      "input": "base",
+      "wall": 25.151636,
+      "affected": "all",
+      "analyzerHit": false,
+      "changed": "all",
+      "emittedBodies": 812,
+      "frontendReason": "initial",
+      "hostHit": false,
+      "incremental": true,
+      "loweredFiles": 34,
+      "mode": "check",
+      "packagesHit": false,
+      "parsed": 59,
+      "phases": {
+        "bindings": 9.152109,
+        "dartCaller": 6e-06,
+        "emit": 2.042927,
+        "execution": 6e-06,
+        "frontend": 7.045798,
+        "host": 5.078368,
+        "prepare": 0.598657,
+        "publish": 0.009501,
+        "serialize": 1e-06,
+        "validate": 0.456506,
+        "verify": 0.055165
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 0,
+      "reusedFir": 0,
+      "reusedHost": false,
+      "seconds": 24.439045,
+      "signatureChanges": 1055,
+      "status": "cold",
+      "target": "flutter",
+      "checkedCount": 35
+    },
+    {
+      "case": "delta-warmup",
+      "input": "body",
+      "wall": 0.402718,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "e77dcfe20df5686ff338e208b5751ab332b7ffb42a183b2f3a31cda4997478a8",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "7303be6e6b5a2f6bec219f18f15d9d7b7660c28d5f1f3f4380608fa0a3144dac",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "ReadingRules.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "b2912350bd23dde5fc89cf0d9af028d49d977e28d3407e54a6e817c4abc5a293",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.001783,
+        "emit": 0.165169,
+        "frontend": 0.190795,
+        "host": 0.004372,
+        "prepare": 0.006818,
+        "publish": 0.009493,
+        "validate": 0.019217,
+        "verify": 0.000839
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.398486,
+      "signatureChanges": 0,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 1,
+      "deltaBytes": 558152
+    },
+    {
+      "case": "delta-warmup",
+      "input": "base",
+      "wall": 0.335017,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "b2912350bd23dde5fc89cf0d9af028d49d977e28d3407e54a6e817c4abc5a293",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "57a1e923e808b9bc9b35f9cc1cac36537665183f191572c973df977055f6cafb",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "ReadingRules.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "e77dcfe20df5686ff338e208b5751ab332b7ffb42a183b2f3a31cda4997478a8",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.001899,
+        "emit": 0.122291,
+        "frontend": 0.161973,
+        "host": 0.004376,
+        "prepare": 0.006202,
+        "publish": 0.013824,
+        "validate": 0.019306,
+        "verify": 0.0009
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.330771,
+      "signatureChanges": 0,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 1,
+      "deltaBytes": 558152
+    },
+    {
+      "case": "delta-unchanged",
+      "input": "base",
+      "wall": 0.030299,
+      "affected": [],
+      "analyzerHit": true,
+      "changed": [],
+      "checked": [],
+      "deltaLibraries": [],
+      "emittedBodies": 0,
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "prepare": 0.007032,
+        "publish": 0.001376,
+        "validate": 0.019668
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 812,
+      "seconds": 0.028076,
+      "signatureChanges": 0,
+      "status": "up-to-date",
+      "target": "flutter",
+      "checkedCount": 0
+    },
+    {
+      "case": "delta-body",
+      "input": "body",
+      "wall": 0.262768,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "e77dcfe20df5686ff338e208b5751ab332b7ffb42a183b2f3a31cda4997478a8",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "7303be6e6b5a2f6bec219f18f15d9d7b7660c28d5f1f3f4380608fa0a3144dac",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "ReadingRules.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "b2912350bd23dde5fc89cf0d9af028d49d977e28d3407e54a6e817c4abc5a293",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002044,
+        "emit": 0.077219,
+        "frontend": 0.133292,
+        "host": 0.004842,
+        "prepare": 0.006577,
+        "publish": 0.014446,
+        "validate": 0.019494,
+        "verify": 0.000826
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.25874,
+      "signatureChanges": 0,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 1,
+      "deltaBytes": 558152
+    },
+    {
+      "case": "delta-signature",
+      "input": "signature",
+      "wall": 0.46964,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "b2912350bd23dde5fc89cf0d9af028d49d977e28d3407e54a6e817c4abc5a293",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "0d8b817ce33b8cddd453513de456f0027198f66496a84485946e3838fb55b02f",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "899102895a24f21bf8850d6b699597f7104a76a9c9cdfdaf7f29dc1721c70ee3",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.001844,
+        "emit": 0.11832,
+        "frontend": 0.2986,
+        "host": 0.004544,
+        "prepare": 0.006103,
+        "publish": 0.014727,
+        "validate": 0.019964,
+        "verify": 0.000978
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.465081,
+      "signatureChanges": 1,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 2,
+      "deltaBytes": 558200
+    },
+    {
+      "case": "delta-undo",
+      "input": "base",
+      "wall": 0.47853,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "899102895a24f21bf8850d6b699597f7104a76a9c9cdfdaf7f29dc1721c70ee3",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "57a1e923e808b9bc9b35f9cc1cac36537665183f191572c973df977055f6cafb",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "e77dcfe20df5686ff338e208b5751ab332b7ffb42a183b2f3a31cda4997478a8",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.001983,
+        "emit": 0.097713,
+        "frontend": 0.325703,
+        "host": 0.004521,
+        "prepare": 0.00648,
+        "publish": 0.016241,
+        "validate": 0.019448,
+        "verify": 0.000946
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.473034,
+      "signatureChanges": 1,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 2,
+      "deltaBytes": 558152
+    },
+    {
+      "case": "delta-unchanged",
+      "input": "base",
+      "wall": 0.031135,
+      "affected": [],
+      "analyzerHit": true,
+      "changed": [],
+      "checked": [],
+      "deltaLibraries": [],
+      "emittedBodies": 0,
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "prepare": 0.006351,
+        "publish": 0.001219,
+        "validate": 0.021211
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 812,
+      "seconds": 0.028781,
+      "signatureChanges": 0,
+      "status": "up-to-date",
+      "target": "flutter",
+      "checkedCount": 0
+    },
+    {
+      "case": "delta-body",
+      "input": "body",
+      "wall": 0.245021,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "e77dcfe20df5686ff338e208b5751ab332b7ffb42a183b2f3a31cda4997478a8",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "7303be6e6b5a2f6bec219f18f15d9d7b7660c28d5f1f3f4380608fa0a3144dac",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "ReadingRules.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "b2912350bd23dde5fc89cf0d9af028d49d977e28d3407e54a6e817c4abc5a293",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002587,
+        "emit": 0.0702,
+        "frontend": 0.119436,
+        "host": 0.004194,
+        "prepare": 0.007844,
+        "publish": 0.014993,
+        "validate": 0.020862,
+        "verify": 0.0008
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.240916,
+      "signatureChanges": 0,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 1,
+      "deltaBytes": 558152
+    },
+    {
+      "case": "delta-signature",
+      "input": "signature",
+      "wall": 0.389509,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "b2912350bd23dde5fc89cf0d9af028d49d977e28d3407e54a6e817c4abc5a293",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "0d8b817ce33b8cddd453513de456f0027198f66496a84485946e3838fb55b02f",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "899102895a24f21bf8850d6b699597f7104a76a9c9cdfdaf7f29dc1721c70ee3",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.001874,
+        "emit": 0.086779,
+        "frontend": 0.252827,
+        "host": 0.004368,
+        "prepare": 0.006188,
+        "publish": 0.012914,
+        "validate": 0.019323,
+        "verify": 0.000852
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.385126,
+      "signatureChanges": 1,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 2,
+      "deltaBytes": 558200
+    },
+    {
+      "case": "delta-undo",
+      "input": "base",
+      "wall": 0.389546,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "899102895a24f21bf8850d6b699597f7104a76a9c9cdfdaf7f29dc1721c70ee3",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "57a1e923e808b9bc9b35f9cc1cac36537665183f191572c973df977055f6cafb",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "e77dcfe20df5686ff338e208b5751ab332b7ffb42a183b2f3a31cda4997478a8",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.00199,
+        "emit": 0.085101,
+        "frontend": 0.254134,
+        "host": 0.004237,
+        "prepare": 0.006265,
+        "publish": 0.013776,
+        "validate": 0.01907,
+        "verify": 0.000896
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.385468,
+      "signatureChanges": 1,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 2,
+      "deltaBytes": 558152
+    },
+    {
+      "case": "delta-unchanged",
+      "input": "base",
+      "wall": 0.029276,
+      "affected": [],
+      "analyzerHit": true,
+      "changed": [],
+      "checked": [],
+      "deltaLibraries": [],
+      "emittedBodies": 0,
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "prepare": 0.006251,
+        "publish": 0.000995,
+        "validate": 0.019896
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 812,
+      "seconds": 0.027142,
+      "signatureChanges": 0,
+      "status": "up-to-date",
+      "target": "flutter",
+      "checkedCount": 0
+    },
+    {
+      "case": "delta-body",
+      "input": "body",
+      "wall": 0.232022,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "e77dcfe20df5686ff338e208b5751ab332b7ffb42a183b2f3a31cda4997478a8",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "7303be6e6b5a2f6bec219f18f15d9d7b7660c28d5f1f3f4380608fa0a3144dac",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "ReadingRules.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "b2912350bd23dde5fc89cf0d9af028d49d977e28d3407e54a6e817c4abc5a293",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002025,
+        "emit": 0.067959,
+        "frontend": 0.113273,
+        "host": 0.004136,
+        "prepare": 0.00616,
+        "publish": 0.014025,
+        "validate": 0.019274,
+        "verify": 0.000908
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.227759,
+      "signatureChanges": 0,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 1,
+      "deltaBytes": 558152
+    },
+    {
+      "case": "delta-signature",
+      "input": "signature",
+      "wall": 0.406825,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "b2912350bd23dde5fc89cf0d9af028d49d977e28d3407e54a6e817c4abc5a293",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "0d8b817ce33b8cddd453513de456f0027198f66496a84485946e3838fb55b02f",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "899102895a24f21bf8850d6b699597f7104a76a9c9cdfdaf7f29dc1721c70ee3",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.001873,
+        "emit": 0.084329,
+        "frontend": 0.272426,
+        "host": 0.004295,
+        "prepare": 0.006486,
+        "publish": 0.013128,
+        "validate": 0.019203,
+        "verify": 0.000844
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.402586,
+      "signatureChanges": 1,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 2,
+      "deltaBytes": 558200
+    },
+    {
+      "case": "delta-undo",
+      "input": "base",
+      "wall": 0.374893,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "899102895a24f21bf8850d6b699597f7104a76a9c9cdfdaf7f29dc1721c70ee3",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "57a1e923e808b9bc9b35f9cc1cac36537665183f191572c973df977055f6cafb",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "e77dcfe20df5686ff338e208b5751ab332b7ffb42a183b2f3a31cda4997478a8",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.001909,
+        "emit": 0.082722,
+        "frontend": 0.24089,
+        "host": 0.004359,
+        "prepare": 0.006541,
+        "publish": 0.012639,
+        "validate": 0.020705,
+        "verify": 0.000896
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.37066,
+      "signatureChanges": 1,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 2,
+      "deltaBytes": 558152
+    },
+    {
+      "case": "delta-unchanged",
+      "input": "base",
+      "wall": 0.030116,
+      "affected": [],
+      "analyzerHit": true,
+      "changed": [],
+      "checked": [],
+      "deltaLibraries": [],
+      "emittedBodies": 0,
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "prepare": 0.006489,
+        "publish": 0.000972,
+        "validate": 0.020455
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 812,
+      "seconds": 0.027916,
+      "signatureChanges": 0,
+      "status": "up-to-date",
+      "target": "flutter",
+      "checkedCount": 0
+    },
+    {
+      "case": "delta-body",
+      "input": "body",
+      "wall": 0.229024,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "e77dcfe20df5686ff338e208b5751ab332b7ffb42a183b2f3a31cda4997478a8",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "7303be6e6b5a2f6bec219f18f15d9d7b7660c28d5f1f3f4380608fa0a3144dac",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "ReadingRules.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "b2912350bd23dde5fc89cf0d9af028d49d977e28d3407e54a6e817c4abc5a293",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002124,
+        "emit": 0.066381,
+        "frontend": 0.11322,
+        "host": 0.004199,
+        "prepare": 0.006525,
+        "publish": 0.012313,
+        "validate": 0.019313,
+        "verify": 0.000924
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.224999,
+      "signatureChanges": 0,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 1,
+      "deltaBytes": 558152
+    },
+    {
+      "case": "delta-signature",
+      "input": "signature",
+      "wall": 0.374135,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "b2912350bd23dde5fc89cf0d9af028d49d977e28d3407e54a6e817c4abc5a293",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "0d8b817ce33b8cddd453513de456f0027198f66496a84485946e3838fb55b02f",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "899102895a24f21bf8850d6b699597f7104a76a9c9cdfdaf7f29dc1721c70ee3",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.001946,
+        "emit": 0.084484,
+        "frontend": 0.238147,
+        "host": 0.004575,
+        "prepare": 0.00649,
+        "publish": 0.01379,
+        "validate": 0.019393,
+        "verify": 0.000917
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.36974,
+      "signatureChanges": 1,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 2,
+      "deltaBytes": 558200
+    },
+    {
+      "case": "delta-undo",
+      "input": "base",
+      "wall": 0.352523,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "899102895a24f21bf8850d6b699597f7104a76a9c9cdfdaf7f29dc1721c70ee3",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "57a1e923e808b9bc9b35f9cc1cac36537665183f191572c973df977055f6cafb",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "e77dcfe20df5686ff338e208b5751ab332b7ffb42a183b2f3a31cda4997478a8",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002059,
+        "emit": 0.085455,
+        "frontend": 0.213704,
+        "host": 0.004225,
+        "prepare": 0.006897,
+        "publish": 0.013207,
+        "validate": 0.021489,
+        "verify": 0.00088
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.347916,
+      "signatureChanges": 1,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 2,
+      "deltaBytes": 558152
+    },
+    {
+      "case": "delta-unchanged",
+      "input": "base",
+      "wall": 0.030549,
+      "affected": [],
+      "analyzerHit": true,
+      "changed": [],
+      "checked": [],
+      "deltaLibraries": [],
+      "emittedBodies": 0,
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "prepare": 0.007336,
+        "publish": 0.001159,
+        "validate": 0.019616
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 812,
+      "seconds": 0.02811,
+      "signatureChanges": 0,
+      "status": "up-to-date",
+      "target": "flutter",
+      "checkedCount": 0
+    },
+    {
+      "case": "delta-body",
+      "input": "body",
+      "wall": 0.253648,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "e77dcfe20df5686ff338e208b5751ab332b7ffb42a183b2f3a31cda4997478a8",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "7303be6e6b5a2f6bec219f18f15d9d7b7660c28d5f1f3f4380608fa0a3144dac",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "ReadingRules.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "b2912350bd23dde5fc89cf0d9af028d49d977e28d3407e54a6e817c4abc5a293",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002288,
+        "emit": 0.070874,
+        "frontend": 0.113286,
+        "host": 0.004386,
+        "prepare": 0.02322,
+        "publish": 0.014075,
+        "validate": 0.020206,
+        "verify": 0.000981
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.249315,
+      "signatureChanges": 0,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 1,
+      "deltaBytes": 558152
+    },
+    {
+      "case": "delta-signature",
+      "input": "signature",
+      "wall": 0.415255,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "b2912350bd23dde5fc89cf0d9af028d49d977e28d3407e54a6e817c4abc5a293",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "0d8b817ce33b8cddd453513de456f0027198f66496a84485946e3838fb55b02f",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "899102895a24f21bf8850d6b699597f7104a76a9c9cdfdaf7f29dc1721c70ee3",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002077,
+        "emit": 0.086934,
+        "frontend": 0.273628,
+        "host": 0.004486,
+        "prepare": 0.006011,
+        "publish": 0.015314,
+        "validate": 0.019922,
+        "verify": 0.00087
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.409244,
+      "signatureChanges": 1,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 2,
+      "deltaBytes": 558200
+    },
+    {
+      "case": "delta-undo",
+      "input": "base",
+      "wall": 0.389522,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "899102895a24f21bf8850d6b699597f7104a76a9c9cdfdaf7f29dc1721c70ee3",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "57a1e923e808b9bc9b35f9cc1cac36537665183f191572c973df977055f6cafb",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "e77dcfe20df5686ff338e208b5751ab332b7ffb42a183b2f3a31cda4997478a8",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002089,
+        "emit": 0.128221,
+        "frontend": 0.20901,
+        "host": 0.004515,
+        "prepare": 0.006974,
+        "publish": 0.012079,
+        "validate": 0.021375,
+        "verify": 0.0009
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.385164,
+      "signatureChanges": 1,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 2,
+      "deltaBytes": 558152
+    },
+    {
+      "case": "delta-unchanged",
+      "input": "base",
+      "wall": 0.031006,
+      "affected": [],
+      "analyzerHit": true,
+      "changed": [],
+      "checked": [],
+      "deltaLibraries": [],
+      "emittedBodies": 0,
+      "hostHit": true,
+      "incremental": true,
+      "mode": "check",
+      "packagesHit": true,
+      "phases": {
+        "prepare": 0.006842,
+        "publish": 0.001072,
+        "validate": 0.020764
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 812,
+      "seconds": 0.028678,
+      "signatureChanges": 0,
+      "status": "up-to-date",
+      "target": "flutter",
+      "checkedCount": 0
+    },
+    {
+      "case": "delta-body",
+      "input": "body",
+      "wall": 0.230222,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "e77dcfe20df5686ff338e208b5751ab332b7ffb42a183b2f3a31cda4997478a8",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "7303be6e6b5a2f6bec219f18f15d9d7b7660c28d5f1f3f4380608fa0a3144dac",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "ReadingRules.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "b2912350bd23dde5fc89cf0d9af028d49d977e28d3407e54a6e817c4abc5a293",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002307,
+        "emit": 0.06582,
+        "frontend": 0.111083,
+        "host": 0.004335,
+        "prepare": 0.006313,
+        "publish": 0.014445,
+        "validate": 0.02071,
+        "verify": 0.00096
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.225974,
+      "signatureChanges": 0,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 1,
+      "deltaBytes": 558152
+    },
+    {
+      "case": "delta-signature",
+      "input": "signature",
+      "wall": 0.384199,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "b2912350bd23dde5fc89cf0d9af028d49d977e28d3407e54a6e817c4abc5a293",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "0d8b817ce33b8cddd453513de456f0027198f66496a84485946e3838fb55b02f",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "899102895a24f21bf8850d6b699597f7104a76a9c9cdfdaf7f29dc1721c70ee3",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002065,
+        "emit": 0.082679,
+        "frontend": 0.249281,
+        "host": 0.00457,
+        "prepare": 0.006492,
+        "publish": 0.012849,
+        "validate": 0.021072,
+        "verify": 0.000858
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.379867,
+      "signatureChanges": 1,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 2,
+      "deltaBytes": 558200
+    },
+    {
+      "case": "delta-undo",
+      "input": "base",
+      "wall": 0.364815,
+      "affected": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "899102895a24f21bf8850d6b699597f7104a76a9c9cdfdaf7f29dc1721c70ee3",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "57a1e923e808b9bc9b35f9cc1cac36537665183f191572c973df977055f6cafb",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 2,
+      "frontendReason": "top-level-signature",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Books.kt",
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "e77dcfe20df5686ff338e208b5751ab332b7ffb42a183b2f3a31cda4997478a8",
+      "packagesHit": true,
+      "parsed": [
+        "Books.kt",
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.001885,
+        "emit": 0.088531,
+        "frontend": 0.224327,
+        "host": 0.004618,
+        "prepare": 0.006321,
+        "publish": 0.014499,
+        "validate": 0.0194,
+        "verify": 0.000856
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 810,
+      "reusedFir": 57,
+      "reusedHost": true,
+      "seconds": 0.360436,
+      "signatureChanges": 1,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 2,
+      "deltaBytes": 558152
+    },
+    {
+      "case": "delta-distinct",
+      "input": "7",
+      "wall": 0.248222,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "e77dcfe20df5686ff338e208b5751ab332b7ffb42a183b2f3a31cda4997478a8",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "ad391054b4d5b89405f7455ed6d9822c9b926258d32885b0a08559adbcc0b817",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "ReadingRules.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "74657129d417cc08ed2b44467fbb44eb4b01388dffdceeadf0b62e895620d550",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.001935,
+        "emit": 0.06717,
+        "frontend": 0.129014,
+        "host": 0.004617,
+        "prepare": 0.00642,
+        "publish": 0.013354,
+        "validate": 0.019914,
+        "verify": 0.000909
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.243333,
+      "signatureChanges": 0,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 1,
+      "deltaBytes": 558152
+    },
+    {
+      "case": "delta-distinct",
+      "input": "12",
+      "wall": 0.280525,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "74657129d417cc08ed2b44467fbb44eb4b01388dffdceeadf0b62e895620d550",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "7e69363496f4de2846e83c668dca2c3911b2f930d548fdb33f9728b41eead2e5",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "d6bd4e002f14ac28f838a403ac0fd6effd8bbeed241b8179be5cbb1e9b022321",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.001844,
+        "emit": 0.079264,
+        "frontend": 0.145248,
+        "host": 0.004562,
+        "prepare": 0.007665,
+        "publish": 0.015836,
+        "validate": 0.02081,
+        "verify": 0.00096
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.276188,
+      "signatureChanges": 0,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 1,
+      "deltaBytes": 558152
+    },
+    {
+      "case": "delta-distinct",
+      "input": "23",
+      "wall": 0.24075,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "d6bd4e002f14ac28f838a403ac0fd6effd8bbeed241b8179be5cbb1e9b022321",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "10281aeb5911e6309ebd853831bbb1faa528e29ac7bee9857a100ac793164a29",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "ReadingRules.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "0e151a53c750d6328eb638a5e137fae8293a41cc08a11f7997d5fee412f85f9f",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002135,
+        "emit": 0.06563,
+        "frontend": 0.12069,
+        "host": 0.004629,
+        "prepare": 0.006462,
+        "publish": 0.015021,
+        "validate": 0.020943,
+        "verify": 0.00101
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.23652,
+      "signatureChanges": 0,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 1,
+      "deltaBytes": 558152
+    },
+    {
+      "case": "delta-distinct",
+      "input": "104",
+      "wall": 0.26434,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "0e151a53c750d6328eb638a5e137fae8293a41cc08a11f7997d5fee412f85f9f",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "5719b059c24332e2157b075d4a76e8e89c75fd1218aee37955a151b0d98972cd",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "081185f1dab076ca6aa20b65733c7cbb1de6f70a9d59e93ab10386424470a0b8",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.001945,
+        "emit": 0.080022,
+        "frontend": 0.132597,
+        "host": 0.004976,
+        "prepare": 0.006614,
+        "publish": 0.013082,
+        "validate": 0.019846,
+        "verify": 0.000869
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.25995,
+      "signatureChanges": 0,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 1,
+      "deltaBytes": 558152
+    },
+    {
+      "case": "delta-distinct",
+      "input": "25",
+      "wall": 0.29524,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "081185f1dab076ca6aa20b65733c7cbb1de6f70a9d59e93ab10386424470a0b8",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "dd374635e609e0e9d4a78c2007e753de805d81ffa929279d028b1756a4cd56e4",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "7b6355456952ebe19f3c7cacfc69e7f64e1dd7da82a561f782fbcf38fc8c4675",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002246,
+        "emit": 0.081187,
+        "frontend": 0.158715,
+        "host": 0.00452,
+        "prepare": 0.006912,
+        "publish": 0.013675,
+        "validate": 0.021976,
+        "verify": 0.001005
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.290236,
+      "signatureChanges": 0,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 1,
+      "deltaBytes": 558152
+    },
+    {
+      "case": "delta-distinct",
+      "input": "8",
+      "wall": 0.260147,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "7b6355456952ebe19f3c7cacfc69e7f64e1dd7da82a561f782fbcf38fc8c4675",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "20abf951fd95855e53df7df56c342d541019ead05a9245a5755f19206c60e7fe",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "20616a2ed143a7dec637aa77a5f52a91a726cdcecd8f4dcd5dfb0f2a19973287",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002005,
+        "emit": 0.080417,
+        "frontend": 0.126914,
+        "host": 0.004972,
+        "prepare": 0.006512,
+        "publish": 0.013338,
+        "validate": 0.020617,
+        "verify": 0.000921
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.255697,
+      "signatureChanges": 0,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 1,
+      "deltaBytes": 558152
+    },
+    {
+      "case": "delta-distinct",
+      "input": "127",
+      "wall": 0.305986,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "20616a2ed143a7dec637aa77a5f52a91a726cdcecd8f4dcd5dfb0f2a19973287",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "af84ff477d19f63f6293e3c7f84d52a83c745c8ee5e9cad6abb67ebdc38d30e5",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "ca0cba27a9bc664afbd8f3f33660bc9e839d4e6548dc4fd67c6b7f36fa95ed5c",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.001955,
+        "emit": 0.079819,
+        "frontend": 0.137601,
+        "host": 0.004433,
+        "prepare": 0.006991,
+        "publish": 0.049051,
+        "validate": 0.020727,
+        "verify": 0.000946
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.301524,
+      "signatureChanges": 0,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 1,
+      "deltaBytes": 558152
+    },
+    {
+      "case": "delta-distinct",
+      "input": "11",
+      "wall": 0.266495,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "baseModule": "ca0cba27a9bc664afbd8f3f33660bc9e839d4e6548dc4fd67c6b7f36fa95ed5c",
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "deltaHash": "b706c87d0a7d0f98d660d52c3a333d4dbfc5adea0bf2ca83d25234cf00111541",
+      "deltaLibraries": [
+        "package:fllegado/kotlin.g.dart"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "moduleHash": "b5ec7d6022189a844f99c6fc52aa6e821bc177138522971c7ea62183499f0094",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.001913,
+        "emit": 0.081428,
+        "frontend": 0.133526,
+        "host": 0.004609,
+        "prepare": 0.006073,
+        "publish": 0.01325,
+        "validate": 0.019823,
+        "verify": 0.0009
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.261523,
+      "signatureChanges": 0,
+      "status": "delta",
+      "target": "flutter",
+      "checkedCount": 1,
+      "deltaBytes": 558152
+    },
+    {
+      "case": "promote",
+      "input": "11",
+      "wall": 0.305014,
+      "affected": [],
+      "analyzerHit": true,
+      "changed": [],
+      "checked": [],
+      "emittedBodies": 0,
+      "frontendReason": "same-kotlin",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [],
+      "phases": {
+        "bindings": 0.00215,
+        "dartCaller": 7e-06,
+        "emit": 0.122992,
+        "execution": 7e-06,
+        "frontend": 0.012234,
+        "host": 0.05591,
+        "prepare": 0.006405,
+        "publish": 0.009406,
+        "serialize": 1e-06,
+        "validate": 0.020504,
+        "verify": 0.054852
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 812,
+      "reusedFir": 0,
+      "reusedHost": true,
+      "seconds": 0.284467,
+      "signatureChanges": 0,
+      "status": "promote",
+      "target": "flutter",
+      "checkedCount": 0
+    },
+    {
+      "case": "reset",
+      "input": "base",
+      "wall": 0.417802,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": [
+        "Reader.kt",
+        "ReadingRules.kt",
+        "Shelf.kt"
+      ],
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": [
+        "ReadingRules.kt"
+      ],
+      "phases": {
+        "bindings": 0.002507,
+        "dartCaller": 7e-06,
+        "emit": 0.13192,
+        "execution": 7e-06,
+        "frontend": 0.153534,
+        "host": 0.005132,
+        "prepare": 0.006628,
+        "publish": 0.009573,
+        "serialize": 1e-06,
+        "validate": 0.043489,
+        "verify": 0.052772
+      },
+      "relocatedBodies": 9,
+      "reusedBodies": 811,
+      "reusedFir": 58,
+      "reusedHost": true,
+      "seconds": 0.405571,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "cli-body",
+      "input": "body",
+      "wall": 6.698754,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": 34,
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": 59,
+      "phases": {
+        "bindings": 0.002123,
+        "dartCaller": 6e-06,
+        "emit": 0.932656,
+        "execution": 8e-06,
+        "frontend": 4.551245,
+        "host": 0.005302,
+        "prepare": 0.050052,
+        "publish": 0.057313,
+        "serialize": 1e-06,
+        "validate": 0.282761,
+        "verify": 0.057516
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 0,
+      "reusedHost": false,
+      "seconds": 5.938983,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "cli-body",
+      "input": "base",
+      "wall": 5.935107,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": 34,
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": 59,
+      "phases": {
+        "bindings": 0.002065,
+        "dartCaller": 6e-06,
+        "emit": 0.887354,
+        "execution": 6e-06,
+        "frontend": 3.95003,
+        "host": 0.00502,
+        "prepare": 0.046277,
+        "publish": 0.053262,
+        "serialize": 1e-06,
+        "validate": 0.265401,
+        "verify": 0.05521
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 0,
+      "reusedHost": false,
+      "seconds": 5.264632,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "cli-body",
+      "input": "body",
+      "wall": 5.912939,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": 34,
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": 59,
+      "phases": {
+        "bindings": 0.00213,
+        "dartCaller": 7e-06,
+        "emit": 0.879046,
+        "execution": 8e-06,
+        "frontend": 3.927052,
+        "host": 0.00511,
+        "prepare": 0.046181,
+        "publish": 0.053815,
+        "serialize": 1e-06,
+        "validate": 0.272909,
+        "verify": 0.055095
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 0,
+      "reusedHost": false,
+      "seconds": 5.241354,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "cli-body",
+      "input": "base",
+      "wall": 6.084263,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": 34,
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": 59,
+      "phases": {
+        "bindings": 0.002052,
+        "dartCaller": 6e-06,
+        "emit": 0.898168,
+        "execution": 9e-06,
+        "frontend": 4.077684,
+        "host": 0.005024,
+        "prepare": 0.046813,
+        "publish": 0.05338,
+        "serialize": 1e-06,
+        "validate": 0.26344,
+        "verify": 0.055166
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 0,
+      "reusedHost": false,
+      "seconds": 5.401741,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "cli-body",
+      "input": "body",
+      "wall": 6.060547,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": 34,
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": 59,
+      "phases": {
+        "bindings": 0.002051,
+        "dartCaller": 6e-06,
+        "emit": 0.919857,
+        "execution": 8e-06,
+        "frontend": 3.982119,
+        "host": 0.007183,
+        "prepare": 0.046364,
+        "publish": 0.053346,
+        "serialize": 1e-06,
+        "validate": 0.266987,
+        "verify": 0.05624
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 0,
+      "reusedHost": false,
+      "seconds": 5.334161,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    },
+    {
+      "case": "cli-body",
+      "input": "base",
+      "wall": 6.026753,
+      "affected": [
+        "ReadingRules.kt"
+      ],
+      "analyzerHit": true,
+      "changed": [
+        "ReadingRules.kt"
+      ],
+      "checked": [
+        "ReadingRules.kt"
+      ],
+      "emittedBodies": 1,
+      "frontendReason": "function-bodies",
+      "hostHit": true,
+      "incremental": true,
+      "loweredFiles": 34,
+      "mode": "check",
+      "packagesHit": true,
+      "parsed": 59,
+      "phases": {
+        "bindings": 0.002025,
+        "dartCaller": 6e-06,
+        "emit": 0.89294,
+        "execution": 8e-06,
+        "frontend": 4.000902,
+        "host": 0.005605,
+        "prepare": 0.046248,
+        "publish": 0.053343,
+        "serialize": 1e-06,
+        "validate": 0.268974,
+        "verify": 0.054108
+      },
+      "relocatedBodies": 0,
+      "reusedBodies": 811,
+      "reusedFir": 0,
+      "reusedHost": false,
+      "seconds": 5.324161,
+      "signatureChanges": 0,
+      "status": "partial",
+      "target": "flutter",
+      "checkedCount": 1
+    }
+  ]
+}

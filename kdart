@@ -1,0 +1,595 @@
+#!/usr/bin/env python3
+"""Build a small mixed Kotlin and Dart program using KMR and package:analyzer."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from urllib.parse import urljoin
+
+ROOT = Path(__file__).resolve().parent
+BUILD = ROOT / "build"
+WINDOWS = sys.platform == "win32"
+COMPILER = BUILD / "install/kdart/bin" / ("kdart.bat" if WINDOWS else "kdart")
+GRADLE = ROOT / ("gradlew.bat" if WINDOWS else "gradlew")
+SDK = Path(os.getenv("DART_SDK", ROOT / ".tools/dart-sdk"))
+DART_BIN = SDK / "bin" / ("dart.exe" if WINDOWS else "dart")
+DART = str(DART_BIN) if DART_BIN.is_file() else shutil.which("dart")
+ANALYZER = BUILD / "analyzer.dill"
+os.environ["DART_SUPPRESS_ANALYTICS"] = "true"
+os.environ.setdefault("PUB_CACHE", str(ROOT / ".tools/pub-cache"))
+if sys.platform == "darwin" and not os.environ.get("JAVA_HOME"):
+    home = subprocess.run(["/usr/libexec/java_home", "-v", "21"], text=True, capture_output=True)
+    if home.returncode == 0:
+        os.environ["JAVA_HOME"] = home.stdout.strip()
+
+
+worker = None
+
+
+def run(*args, capture=False, cwd=ROOT):
+    if worker and args[0] == COMPILER and not capture:
+        return worker.run(args)
+    return subprocess.run(args, cwd=cwd, check=True, text=True, encoding="utf-8",
+                          stdout=subprocess.PIPE if capture else None).stdout
+
+
+def bootstrap(offline, *, analyzer=True):
+    if not DART:
+        raise SystemExit("Set DART_SDK or put dart on PATH. See README.md.")
+    BUILD.mkdir(exist_ok=True)
+    run(GRADLE, "-q", "--max-workers=2", "installDist", *(["--offline"] if offline else []))
+    if not analyzer:
+        return
+    pub = ROOT / ".dart_tool/package_config.json"
+    if not pub.exists() or any((ROOT / f).stat().st_mtime > pub.stat().st_mtime
+                               for f in ("pubspec.yaml", "pubspec.lock")):
+        run(DART, "pub", "get", "--enforce-lockfile", *(["--offline"] if offline else []))
+    stamp = BUILD / "analyzer.sha256"
+    digest = hashlib.sha256()
+    for file in [ROOT / "tool/analyze.dart", ROOT / "tool/surface.dart", ROOT / "tool/imports.dart", ROOT / "tool/widget_content.dart", ROOT / "pubspec.lock", pub]:
+        digest.update(file.read_bytes())
+    digest.update(run(DART, "--version", capture=True).encode())
+    if not ANALYZER.exists() or not stamp.exists() or stamp.read_text(encoding="utf-8") != digest.hexdigest():
+        run(DART, "compile", "kernel", "tool/analyze.dart", "-o", ANALYZER)
+        stamp.write_text(digest.hexdigest(), encoding="utf-8")
+
+
+def analyze(folder, phase, libraries):
+    output = run(DART, ANALYZER, folder, phase, *libraries, capture=True)
+    data = json.loads(output)
+    filename = "analyzer.json" if phase == "discover" else "verified.json"
+    (folder / filename).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return data
+
+
+def source_links(folder, facts, verified, *, entry_paths=None):
+    """Relocate K2 references to their original Dart documents (UTF-16 offsets)."""
+    report = json.loads((folder / "fir.json").read_text(encoding="utf-8"))
+    # An opaque Flutter classifier and its callable constructor can have
+    # the same spelling but carry different source locations.
+    libraries = {f"bindings/{lib['library']}.kt": {fn["name"]: fn for fn in
+                 [*lib["functions"], *lib.get("properties", [])]} for lib in facts["libraries"]}
+    for group in facts.get("generated", []):
+        libraries["sdk/" + group["package"] + ".kt"] = {
+            e["name"]: e for e in group["origins"] if not e.get("owner") and e.get("name")}
+    constructors = {(lib["kernelUri"], cls["name"]): cls["constructor"]
+                    for lib in facts["libraries"] if "kernelUri" in lib
+                    for cls in lib["classes"] if "constructor" in cls}
+    kotlin, headers, links = {}, {}, []
+    for declaration in report["declarations"]:
+        span = declaration["origin"]
+        name = declaration["name"]
+        if span["path"] in libraries:
+            fn = libraries[span["path"]].get(name)
+            if fn is not None:
+                headers[(span["path"], span["start"], span["end"])] = fn
+        else:
+            kotlin[name] = span
+    members = {(f"bindings/{lib['library']}.kt", cls["name"], item["name"]): item
+               for lib in facts["libraries"] for cls in lib["classes"]
+               for item in [*cls.get("fields", []), *cls.get("methods", [])]}
+    for group in facts.get("generated", []):
+        for symbol in group["origins"]:
+            if symbol.get("owner"):
+                members["sdk/" + group["package"] + ".kt", symbol["owner"], symbol["name"]] = symbol
+    for declaration in json.loads((folder / "bindings/members.json").read_text(encoding="utf-8")):
+        span = declaration["origin"]
+        member = members.get((span["path"], declaration["owner"], declaration["name"]))
+        if member is not None:
+            headers[(span["path"], span["start"], span["end"])] = member
+    texts = {p.name: p.read_text(encoding="utf-8").encode("utf-16-le") for p in folder.glob("*.kt")}
+    for ref in report["references"]:
+        dest = ref["target"]
+        fn = headers.get((dest["path"], dest["start"], dest["end"]))
+        if fn is None or fn.get("offset") is None or fn["offset"] < 0 or ref["use"]["path"] in libraries:
+            continue
+        if ref["use"]["path"] not in texts:
+            continue
+        declared_name = fn.get("target", fn["name"]).split(".")[-1]
+        use = ref["use"]
+        written = texts[use["path"]][2*use["start"]:2*use["end"]].decode("utf-16-le")
+        links.append({"name": written, "use": use,
+                      "target": {"path": fn["source"], "start": fn["offset"], "end": fn["offset"] + len(declared_name)}})
+    # The emitter preserves public Kotlin names and rejects collisions before publication.
+    for call in verified["calls"]:
+        constructor = constructors.get((call["to"], call["name"]))
+        if constructor is not None and constructor["offset"] >= 0:
+            start = call["offset"]
+            name = call["name"]
+            code = (folder / call["from"]).read_text(encoding="utf-8").encode("utf-16-le")
+            token = re.match(r"[A-Za-z_][A-Za-z_0-9]*", code[start * 2:].decode("utf-16-le"))
+            if token:
+                links.append({"name": name, "use": {"path": call["from"], "start": start,
+                              "end": start + len(token.group())}, "target": {"path": constructor["source"],
+                              "start": constructor["offset"], "end": constructor["offset"] + len(name)}})
+        name = call["name"]
+        # A Kernel reference identifies the exact unit and owner even if two
+        # classes declare the same method. The source backend supplies names.
+        definition = call.get("declaration")
+        if definition is None:
+            if call["to"] != "kotlin.g.dart" or call["from"] == "kotlin.g.dart" or name not in kotlin:
+                continue
+            definition = kotlin[name]
+        path = (entry_paths or {}).get(call["from"], call["from"])
+        links.append({"name": name, "target": definition,
+                      "use": {"path": path, "start": call["offset"], "end": call["offset"] + len(name)}})
+    (folder / "links.json").write_text(json.dumps(links, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def flutter_sdk():
+    sdk = Path(os.environ.get("FLUTTER_ROOT", ROOT / ".tools/flutter")).resolve()
+    command = sdk / "bin" / ("flutter.bat" if WINDOWS else "flutter")
+    if not command.is_file():
+        path = shutil.which("flutter")
+        if not path:
+            raise ValueError("Set FLUTTER_ROOT or put flutter on PATH. See flutter/README.md.")
+        command = Path(path).resolve()
+        sdk = command.parents[1]
+    os.environ.update(FLUTTER_ROOT=str(sdk), FLUTTER_SUPPRESS_ANALYTICS="true")
+    return str(command)
+
+
+def stage_dart(project, folder, offline):
+    """Stage source libraries and the existing pub graph outside the user's source tree."""
+    # VM projects have historically kept lib/*.dart beside their Kotlin sources.
+    for root in [project, project / "lib"]:
+        if not root.is_dir():
+            continue
+        for path in (root.rglob("*.dart") if root != project else root.glob("*.dart")):
+            if not path.is_file() or not path.resolve().is_relative_to(project):
+                continue
+            dest = folder / path.relative_to(root)
+            if dest.exists():
+                raise ValueError(f"Conflicting local library {path.name}")
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, dest)
+    if not (project / "pubspec.yaml").exists():
+        return
+    for name in ("pubspec.yaml", "pubspec.lock"):
+        if (project / name).is_file():
+            shutil.copyfile(project / name, folder / name)
+    source = project / ".dart_tool/package_config.json"
+    if source.exists() and all(source.stat().st_mtime_ns >= path.stat().st_mtime_ns
+                               for path in (project / "pubspec.yaml", project / "pubspec.lock") if path.exists()):
+        relocate_packages(project,folder)
+    else:
+        # Relative path dependencies require the original project as resolution root.
+        spec = (project / "pubspec.yaml").read_text(encoding="utf-8")
+        if re.search(r"^\s*(path|workspace|resolution)\s*:", spec, re.M):
+            run(DART,"pub","get",*(["--offline"] if offline else []),cwd=project)
+            relocate_packages(project,folder)
+        else:
+            run(DART,"pub","get",*(["--offline"] if offline else []),cwd=folder)
+
+
+def prepare_flutter(app, project, offline):
+    host = ROOT / "flutter"
+    shutil.copytree(host / "lib", app / "lib")
+    shutil.copytree(host / "web", app / "web")
+    for directory in ("fonts", "assets", "test"):
+        if (project / directory).is_dir():
+            shutil.copytree(project / directory, app / directory)
+    for filename in ("pubspec.yaml", "pubspec.lock"):
+        if (project / filename).is_file():
+            shutil.copyfile(project / filename, app / filename)
+    spec = project / "surface.json"
+    if spec.exists():
+        shutil.copyfile(spec, app / "lib/surface.json")
+    locked = ["--enforce-lockfile"] if (app / "pubspec.lock").exists() else []
+    run(flutter_sdk(), "pub", "get", *locked, *(["--offline"] if offline else []), cwd=app)
+
+
+def discover(folder, kotlin, libraries, *, sdk=False, binary=()):
+    """Kotlin import discovery is shared with other targets. Bind only roots not supplied as binary modules."""
+    request = folder / "imports-request.json"
+    if request.exists():
+        raise ValueError("imports-request.json is reserved by kDart")
+    run(COMPILER, "--imports", folder, *kotlin)
+    uses = json.loads(request.read_bytes())
+    reserved = {"dart." + Path(f).stem for f in libraries} | {"dart." + key for key in binary}
+    flutter = "kflutter.dart" in libraries
+    if flutter and not (folder / "surface.json").exists():
+        reserved.discard("dart.kflutter")
+    imports = [item for item in uses["imports"] if
+               (item["path"] if item["wildcard"] else item["path"].rsplit(".",1)[0]) not in reserved]
+    if not imports and not sdk and (not flutter or (folder / "surface.json").exists()):
+        request.unlink()
+        return
+    uses["imports"] = imports
+    uses["flutter"] = flutter
+    request.write_text(json.dumps(uses, sort_keys=True), encoding="utf-8")
+
+
+def unit_file(key):
+    return "main.dart" if key == "main" else key + ".g.dart"
+
+
+def lower(folder, name, kotlin, libraries, *, sdk=False, units=None, kernel=False, record=None):
+    if not kernel:
+        discover(folder, kotlin, libraries, sdk=sdk)
+    cached = record.bindings() if record else None
+    facts = cached if cached is not None else (
+        analyze(folder, "kernel" if kernel else "discover", libraries) if libraries or (folder / "imports-request.json").is_file() else {"libraries": [], "calls": []})
+    if kernel:
+        target = json.loads((folder / "target.json").read_text(encoding="utf-8"))
+        if cached is None and target.get("kernelLibraries"):
+            run(COMPILER, "--dill-bind", folder)
+            facts["libraries"].extend(json.loads((folder / "kernel-bindings.json").read_text(encoding="utf-8")))
+        imports = facts.get("imports", {})
+        units_by_file = {unit_file(key): key for key in ("kotlin", *(units or {}))}
+        target["cyclic"] = any(Path(uri).name in units_by_file for lib in libraries for uri in imports.get(lib, []))
+        if target.get("alternate"):
+            target["roots"] = [units_by_file[Path(uri).name] for uri in imports.get(Path(target["entry"]).name, [])
+                               if Path(uri).name in units_by_file]
+            if not target["roots"]:
+                raise ValueError("The alternate entry does not import a Kotlin unit")
+        (folder / "target.json").write_text(json.dumps(target), encoding="utf-8")
+    if sdk or facts.get("generated"):
+        facts.update(sdk=True, units=units or {})
+    (folder / "analyzer.json").write_text(json.dumps(facts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    manifest = {"name": name, "target": "kdart", "sources": kotlin, "bindings": ["analyzer.json"]}
+    (folder / "kmr.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    if record:
+        record.mark("bindings")
+    if record and record.restore_frontend():
+        if record.worker:
+            record.begin_compile()
+            run(COMPILER, "--dill-restore", folder, *(["--resume"] if record.resume else []))
+        record.mark("frontend")
+        return facts
+    flag = "--incremental" if record and record.persist else "--kernel"
+    if record:
+        record.begin_compile()
+    try:
+        run(COMPILER, folder, *([flag] if kernel else []), *(["--resume"] if record and record.resume else []))
+    except subprocess.CalledProcessError as error:
+        if record and error.returncode == 1:
+            record.rejected_source()
+        raise
+    if record:
+        record.mark("frontend")
+    return facts
+
+
+def verify(folder, facts, libraries):
+    final = analyze(folder, "verify", libraries) if libraries or (folder / "imports-request.json").is_file() else {"libraries": [], "calls": []}
+    if facts["libraries"] != final["libraries"]:
+        raise ValueError("Dart API changed after linking. Make boundary types explicit.")
+    source_links(folder, facts, final)
+    return final
+
+
+def compile_sources(folder, name, kotlin, libraries, *, sdk=False, units=None):
+    facts = lower(folder, name, kotlin, libraries, sdk=sdk, units=units)
+    run(DART, "format", "--output=write", folder / "kotlin.g.dart",
+        *(folder / unit_file(key) for key in units or {}), capture=True)
+    verify(folder, facts, libraries)
+
+
+def relocate_packages(project, stage):
+    # Resolve package:<app>/... inside the candidate, including on first
+    # generation. Preserve relative path dependencies against the original
+    # package_config.json. Never write to the project's package map.
+    config = project / ".dart_tool/package_config.json"
+    data = json.loads(config.read_text(encoding="utf-8"))
+    for package in data["packages"]:
+        uri = urljoin(config.as_uri(), package["rootUri"]).rstrip("/") + "/"
+        package["rootUri"] = "../" if uri == project.as_uri().rstrip("/") + "/" else uri
+    (stage / ".dart_tool").mkdir()
+    (stage / ".dart_tool/package_config.json").write_text(json.dumps(data), encoding="utf-8")
+
+
+def stage_flutter_package(project, stage, managed):
+    relocate_packages(project,stage)
+    shutil.copyfile(project / "pubspec.yaml", stage / "pubspec.yaml")
+    lib = project / "lib"
+    shutil.copytree(lib, stage / "lib", ignore=lambda directory, names:
+                    set(names).intersection(managed) if Path(directory) == lib else set())
+
+
+def host_project(project, name, kotlin, libraries, entry, mode, offline, device, port, config):
+    """Compile into an existing Flutter project. Only managed Dart files are published."""
+    lib = project / "lib"
+    if "kflutter.dart" not in libraries or not (project / "pubspec.yaml").is_file():
+        raise ValueError("Expected pubspec.yaml and the kflutter.dart library")
+    flutter = flutter_sdk()
+    host = ROOT / "flutter"
+    runtime = ("kflutter.dart", "kstate.dart")
+    units = config.get("units", {})
+    sdk = config.get("sdk", False)
+    if not isinstance(sdk, bool) or not isinstance(units, dict) or (units and not sdk):
+        raise ValueError("secondary libraries require sdk=true and a units object")
+    if entry != "main.dart" or ("main" not in units and not (lib / entry).is_file()):
+        raise ValueError("Flutter host projects require lib/main.dart or a main unit written in Kotlin")
+    assigned = set()
+    for key, files in units.items():
+        if (not re.fullmatch("[a-z][a-z0-9_]*", key) or key == "kotlin" or
+                not isinstance(files, list) or not files or any(f not in kotlin or f in assigned for f in files)
+                or len(set(files)) != len(files)):
+            raise ValueError("Expected a library name and a disjoint subset of project sources")
+        assigned.update(files)
+    managed = (*runtime, "kotlin.g.dart", *(unit_file(key) for key in units))
+    # A fully Kotlin application has no lib/ tree in a clean Git checkout.
+    if "main" in units:
+        lib.mkdir(exist_ok=True)
+    for filename in managed:
+        target = lib / filename
+        if target.is_symlink() or target.exists() and not target.read_bytes().startswith(b"// Generated by kDart."):
+            raise ValueError(f"Refusing to replace a handwritten file: {target}")
+    locked = ["--enforce-lockfile"] if (project / "pubspec.lock").is_file() else []
+    run(flutter, "pub", "get", *locked, *(["--offline"] if offline else []), cwd=project)
+    build_dir = project / "build"
+    build_dir.mkdir(exist_ok=True)
+    # Resolve with the project's own pubspec and SDK. Relative imports in lib/
+    # see a complete staging copy, never a partially updated set of outputs.
+    with TemporaryDirectory(prefix="kdart-stage-", dir=project) as tmp:
+        folder = Path(tmp) / "lib"
+        stage_flutter_package(project, Path(tmp), managed)
+        for filename in runtime:
+            (folder / filename).write_bytes(b"// Generated by kDart. Source: flutter/lib/" +
+                                           filename.encode() + b"\n" + (host / "lib" / filename).read_bytes())
+        for filename in kotlin:
+            shutil.copyfile(project / "kotlin" / filename, folder / filename)
+        spec = project / "surface.json"
+        if spec.exists():
+            shutil.copyfile(spec, folder / "surface.json")
+        compile_sources(folder, name, kotlin, libraries, sdk=sdk, units=units)
+        old = Path(tmp) / "backup"
+        old.mkdir()
+        replaced = []
+        report = build_dir / "kdart"
+        try:
+            for filename in managed:
+                target = lib / filename
+                if target.exists():
+                    if target.read_bytes() == (folder / filename).read_bytes():
+                        continue
+                    shutil.copyfile(target, old / filename)
+                candidate = Path(tmp) / filename
+                shutil.copyfile(folder / filename, candidate)
+                candidate.replace(target)
+                replaced.append(filename)
+            if report.exists():
+                report.rename(old / "report")
+            folder.rename(report)
+        except OSError:
+            for filename in replaced:
+                backup = old / filename
+                if backup.is_file():
+                    backup.replace(lib / filename)
+                else:
+                    (lib / filename).unlink(missing_ok=True)
+            if (old / "report").exists():
+                (old / "report").rename(report)
+            raise
+    print("Generated", ", ".join(str(lib / name) for name in managed[2:]), flush=True)
+    if mode == "generate":
+        return
+    run(flutter, "analyze", "--no-pub", cwd=project)
+    if mode == "test":
+        run(flutter, "test", "--no-pub", "--reporter", "expanded", cwd=project)
+    if mode == "run":
+        options = ["--web-hostname", "127.0.0.1"] if device == "web-server" else []
+        if port is not None:
+            options += ["--web-port", str(port)]
+        run(flutter, "run", "--no-pub", "-d", device, *options, cwd=project)
+    if mode == "build":
+        run(flutter, "build", "web", "--no-pub", "--no-web-resources-cdn", cwd=project)
+
+
+def read_config(project):
+    config = json.loads((project / "kdart.json").read_bytes())
+    config.setdefault("libraries", ["kflutter.dart"] if config.get("flutter") else [])
+    config.setdefault("sdk", bool(config.get("units")))
+    return config
+
+
+def build(project, mode, *, flutter=False, offline=False, device="web-server", port=None,
+          backend=None, target=None, kernel_entry=None, test_file=None, base_href="/", incremental=False, timings=False):
+    config = read_config(project)
+    backend = backend or config.get("backend", "source")
+    if backend not in ("source", "kernel", "ir"):
+        raise ValueError(f"Unknown kDart backend: {backend}")
+    kernel = backend != "source"
+    name, kotlin, libraries = (config[k] for k in ("name", "kotlin", "libraries"))
+    entry = config.get("entry", "main.dart")
+    if flutter != config.get("flutter", False):
+        raise ValueError("Use './kdart flutter' for Flutter projects only")
+    if not re.fullmatch("[a-zA-Z][a-zA-Z0-9_-]*", name):
+        raise ValueError("invalid project name")
+    if not kotlin or not isinstance(kotlin, list) or not isinstance(libraries, list):
+        raise ValueError("expected Kotlin sources and a list of Dart libraries")
+    for files, ext in [(kotlin, "kt"), (libraries + [entry], "dart")]:
+        if len(set(files)) != len(files) or not all(re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*\." + ext, f) for f in files):
+            raise ValueError(f"expected unique simple .{ext} filenames")
+    if kernel:
+        from tool.kernel_backend import build_kernel
+        return build_kernel(sys.modules[__name__], project, mode, config, target=target, offline=offline,
+                            device=device, port=port, alternate=kernel_entry, test_file=test_file, base_href=base_href,
+                            incremental=incremental, timings=timings)
+    if config.get("kernelLibraries"):
+        raise ValueError("Binary dependencies require --backend kernel")
+    if target or kernel_entry or test_file or base_href != "/":
+        raise ValueError("Kernel options require --backend kernel")
+    if flutter and config.get("layout") == "flutter":
+        return host_project(project, name, kotlin, libraries, entry, mode, offline, device, port, config)
+    if mode == "generate":
+        raise ValueError("generate requires a Flutter host project with layout=flutter")
+    base = BUILD / "programs"
+    base.mkdir(exist_ok=True)
+    destination = base / name
+    with TemporaryDirectory(prefix="compile-", dir=base) as tmp:
+        app = Path(tmp) / "app"
+        app.mkdir()
+        if flutter:
+            prepare_flutter(app, project, offline)
+        else:
+            stage_dart(project,app,offline)
+        folder = app / "lib" if flutter else app
+        for filename in [*kotlin, *libraries, entry, "kdart.json"]:
+            if flutter and filename in ("kflutter.dart", "main.dart") and not (project / filename).exists():
+                continue
+            shutil.copyfile(project / filename, folder / filename)
+        compile_sources(folder, name, kotlin, libraries)
+        if flutter:
+            run(flutter_sdk(), "analyze", "--no-pub", cwd=app)
+            if mode == "build":
+                run(flutter_sdk(), "build", "web", "--no-pub", "--no-web-resources-cdn", cwd=app)
+            if mode == "test":
+                run(flutter_sdk(), "test", "--no-pub", "--reporter", "expanded", cwd=app)
+        elif mode == "build":
+            run(DART, "compile", "exe", folder / entry, "-o", folder / name, capture=True)
+        if destination.exists():
+            destination.rename(Path(tmp) / "previous")
+        try:
+            app.rename(destination)
+        except OSError:
+            previous = Path(tmp) / "previous"
+            if previous.exists():
+                previous.rename(destination)
+            raise
+    print("Checked", destination, flush=True)
+    if flutter and mode == "run":
+        extra = ["--web-hostname", "127.0.0.1"] if device == "web-server" else []
+        if port is not None:
+            extra += ["--web-port", str(port)]
+        run(flutter_sdk(), "run", "--no-pub", "-d", device, *extra, cwd=destination)
+    elif mode == "run":
+        run(DART, destination / entry)
+    if mode == "build":
+        if flutter:
+            print("Web bundle", destination / "build/web")
+        else:
+            print("Executable", destination / name)
+
+
+def inspect_command():
+    parser = argparse.ArgumentParser(prog="kdart kernel inspect", description="Read Kernel components with the Kotlin codec.")
+    parser.add_argument("file", type=Path)
+    parser.add_argument("--library", help="Canonical import URI, e.g. package:fllegado/domain.g.dart")
+    parser.add_argument("--class", dest="klass", help="Class in the selected library")
+    parser.add_argument("--member", help="Function or field. An empty string selects an unnamed constructor")
+    parser.add_argument("--tree", action="store_true", help="Include executable trees")
+    parser.add_argument("--offline", action="store_true")
+    args = parser.parse_args(sys.argv[3:])
+    if (args.klass or args.member is not None or args.tree) and not args.library:
+        parser.error("--class, --member and --tree require --library")
+    if not args.file.is_file():
+        parser.error(f"Missing Kernel component {args.file}")
+    # No SDK, pub, analyzer or Dart runtime required to inspect a .dill.
+    run(GRADLE, "-q", "--max-workers=2", "installDist", *(["--offline"] if args.offline else []), capture=True)
+    description = run(COMPILER, "--dill-describe", args.file.resolve(), args.library or "", args.klass or "",
+                      args.member if args.member is not None else "*", str(args.tree).lower(), capture=True)
+    print(json.dumps(json.loads(description), indent=2, ensure_ascii=False))
+
+
+def main():
+    if sys.argv[1:3] == ["kernel", "inspect"]:
+        return inspect_command()
+    flutter = sys.argv[1:2] == ["flutter"]
+    parser = argparse.ArgumentParser(prog="kdart flutter" if flutter else "kdart", description=__doc__,
+                                     epilog="Use ./kdart kernel inspect --help for independent .dill inspection.")
+    parser.add_argument("command", choices=["check", "run", "build", "test"] + (["generate", "preview"] if flutter else []))
+    parser.add_argument("--incremental", action=argparse.BooleanOptionalAction, default=None,
+                        help="reuse verified Kernel dependencies and implementations")
+    parser.add_argument("--session", action="store_true", help="keep a foreground Kernel check session open on stdin")
+    parser.add_argument("--timings", action="store_true", help="print Kernel build timings and invalidation statistics")
+    parser.add_argument("--backend", choices=["source", "kernel", "ir"], help="source (default) or direct Dart Kernel")
+    parser.add_argument("--target", help="Kernel target, e.g. vm, js, flutter, web, android-arm64, android-apk, macos-arm64, ios-arm64, linux-x64 or windows-x64")
+    if flutter:
+        parser.add_argument("--embedded", action="store_true", help="stream preview frames to an IDE via stdio")
+        parser.add_argument("--entry", help="Relative Dart tool entry for a Kernel build")
+        parser.add_argument("--test-file", help="Relative test file for flutter test --backend kernel")
+        parser.add_argument("--base-href", default="/", help="Base path of a Kernel web bundle")
+    parser.add_argument("project", nargs="?", type=Path, default=ROOT / ("examples/reader" if flutter else "examples/shelf"))
+    if flutter:
+        parser.add_argument("--device", default=None)
+        parser.add_argument("--port", type=int)
+    parser.add_argument("--offline", action="store_true")
+    args = parser.parse_args(sys.argv[2:] if flutter else sys.argv[1:])
+    if flutter and args.embedded and args.command != "preview":
+        parser.error("--embedded requires flutter preview")
+    if args.command == "preview":
+        if (args.device not in (None, "macos") or args.target not in (None, "macos")
+                or args.backend == "source" or args.incremental is False or args.session
+                or args.entry or args.test_file or args.port is not None or args.base_href != "/"):
+            parser.error("preview runs a macOS Kernel session. Use preview [project] [--offline] [--timings].")
+        if sys.platform != "darwin":
+            parser.error("kFlutter Preview currently requires macOS")
+        from tool.preview import preview
+        flutter_sdk()
+        try:
+            return preview(args.project.resolve(), args.offline, args.timings, args.embedded)
+        except KeyboardInterrupt:
+            return
+        except RuntimeError as error:
+            sys.exit(f"kFlutter: {error}")
+    if flutter and args.device is None:
+        args.device = "web-server"
+    config = json.loads((args.project / "kdart.json").read_text(encoding="utf-8"))
+    backend = args.backend or config.get("backend", "source")
+    incremental = args.incremental if args.incremental is not None else config.get("incremental", False)
+    if not isinstance(incremental, bool):
+        parser.error("incremental must be true or false")
+    if args.session:
+        if backend == "source" or args.command != "check" or args.incremental is False:
+            parser.error("--session requires check with the Kernel backend and incremental compilation")
+        incremental = True
+    if backend == "source" and (args.incremental or args.timings):
+        parser.error("--incremental and --timings require --backend kernel")
+    bootstrap(args.offline)
+    if not flutter and args.command == "test" and backend == "source":
+        run(sys.executable, "tool/test.py")
+        return
+    def compile_project():
+        build(args.project.resolve(), args.command, flutter=flutter, offline=args.offline,
+              device=getattr(args, "device", "web-server"), port=getattr(args, "port", None),
+              backend=backend, target=args.target, kernel_entry=getattr(args, "entry", None),
+              test_file=getattr(args, "test_file", None), base_href=getattr(args, "base_href", "/"),
+              incremental=incremental, timings=args.timings)
+
+    if args.session:
+        from tool.session import check_session
+        check_session(sys.modules[__name__], compile_project)
+    elif incremental and backend != "source" and args.command in ("check", "generate"):
+        from tool.session import compiler_worker
+        with compiler_worker(sys.modules[__name__]):
+            compile_project()
+    else:
+        compile_project()
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except subprocess.CalledProcessError as e:
+        print(f"kDart: {Path(e.cmd[0]).name} failed ({e.returncode})", file=sys.stderr)
+        sys.exit(1)
+    except (KeyError, OSError, ValueError, TypeError) as e:
+        sys.exit(f"kDart: {e}")

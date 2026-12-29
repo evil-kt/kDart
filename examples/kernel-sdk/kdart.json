@@ -1,0 +1,19 @@
+{
+  "name": "geometry",
+  "backend": "kernel",
+  "libraries": [],
+  "kotlin": [
+    "Main.kt"
+  ],
+  "kernelLibraries": {
+    "math": {
+      "uri": "dart:math",
+      "show": [
+        "Point",
+        "max",
+        "sqrt",
+        "pi"
+      ]
+    }
+  }
+}

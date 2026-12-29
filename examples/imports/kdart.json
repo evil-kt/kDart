@@ -1,0 +1,8 @@
+{
+  "name": "transparent",
+  "layout": "flutter",
+  "flutter": true,
+  "backend": "kernel",
+  "kotlin": ["Main.kt", "App.kt"],
+  "units": {"main": ["Main.kt"]}
+}

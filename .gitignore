@@ -1,0 +1,26 @@
+.tools/
+.dart_tool/
+.pub-cache/
+.gradle/
+.kotlin/
+.idea/
+build/
+*.iml
+.DS_Store
+__pycache__/
+*.pyc
+*.log
+.env
+.env.*
+!.env.example
+local.properties
+*.key
+*.pem
+*.p12
+.flutter-plugins-dependencies
+
+# The source backend generates these alongside items.dart and model.dart.
+/examples/imports/lib/kflutter.dart
+/examples/imports/lib/kstate.dart
+/examples/imports/lib/kotlin.g.dart
+/examples/imports/lib/main.dart

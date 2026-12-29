@@ -1,0 +1,6 @@
+{
+  "name": "shelf",
+  "kotlin": ["Shelf.kt"],
+  "libraries": ["catalog.dart"],
+  "entry": "main.dart"
+}

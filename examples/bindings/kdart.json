@@ -1,0 +1,7 @@
+{
+  "name": "bindings",
+  "flutter": true,
+  "kotlin": ["Bindings.kt"],
+  "libraries": ["kflutter.dart"],
+  "entry": "main.dart"
+}
